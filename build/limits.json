@@ -17,7 +17,8 @@
     "eq": 14,
     "gtm": 13,
     "venture": 11,
-    "bookshelf": 12
+    "bookshelf": 12,
+    "aso": 8
   },
   "enforced": [
     "eq",
@@ -29,6 +30,7 @@
     "agentic",
     "databricks",
     "workato",
-    "powerautomate"
+    "powerautomate",
+    "aso"
   ]
 }

@@ -1,0 +1,55 @@
+{
+ "topic": "aso",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from; a changed name or summary makes that line stale and the page reads the English instead.",
+ "concepts": [
+  {
+   "en": "How store search ranks",
+   "src": "fed017cec0a5",
+   "n": "Cómo ordena la búsqueda de las tiendas",
+   "s": "El texto decide en qué búsquedas puedes aparecer; las descargas, la conversión y las valoraciones deciden tu puesto entre las apps que califican."
+  },
+  {
+   "en": "The three iOS text fields",
+   "src": "fc739f194b4f",
+   "n": "Los tres campos de texto de iOS",
+   "s": "Gasta el nombre, el subtítulo y el campo de palabras clave como un solo presupuesto sin palabras repetidas, y pon en el nombre el término que más necesitas."
+  },
+  {
+   "en": "Pick keywords you can win",
+   "src": "fd952b43981c",
+   "n": "Elige palabras clave que puedas ganar",
+   "s": "Apunta a los términos más específicos con demanda real en los que tu app pueda quedar entre los primeros, no a los términos más grandes."
+  },
+  {
+   "en": "Cross-localization",
+   "src": "8060b2032144",
+   "n": "Localización cruzada",
+   "s": "Cada país de la App Store también indexa idiomas secundarios, así que los campos de palabras clave de idiomas que no usas dan espacio extra para el idioma del mercado principal."
+  },
+  {
+   "en": "Screenshots and tags",
+   "src": "bfac0da2f1bb",
+   "n": "Capturas de pantalla y etiquetas",
+   "s": "Escribe los textos de las capturas como afirmaciones que se puedan buscar, porque la App Store ahora los lee y crea etiquetas a partir de tus metadatos."
+  },
+  {
+   "en": "Pages per search intent",
+   "src": "18c7e0fce16a",
+   "n": "Una página por intención de búsqueda",
+   "s": "Dale a cada intención de búsqueda su propia página: las páginas de producto personalizadas de Apple y las fichas personalizadas de Google Play ya pueden apuntar a palabras clave."
+  },
+  {
+   "en": "Google Play listing",
+   "src": "41204658f82e",
+   "n": "La ficha de Google Play",
+   "s": "En Google Play cada palabra clave vive en texto visible, así que escribe el título, la descripción corta y la completa para personas y deja que el uso natural de las palabras haga la indexación."
+  },
+  {
+   "en": "Conversion: ratings and tests",
+   "src": "98cbeb369d9f",
+   "n": "Conversión: valoraciones y pruebas",
+   "s": "Las valoraciones y las pruebas de página se acumulan porque la conversión alimenta el ranking, así que pide valoraciones después de un logro y prueba un elemento a la vez."
+  }
+ ]
+}
