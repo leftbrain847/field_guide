@@ -6,7 +6,7 @@
     4
   ],
   "first_group": "map",
-  "total_concept_cap": 150,
+  "total_concept_cap": 154,
   "topic_targets": {
     "fundamentals": 26,
     "git": 16,
@@ -18,7 +18,7 @@
     "gtm": 13,
     "venture": 11,
     "bookshelf": 12,
-    "aso": 8
+    "aso": 12
   },
   "enforced": [
     "eq",

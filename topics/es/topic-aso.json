@@ -50,6 +50,30 @@
    "src": "98cbeb369d9f",
    "n": "Conversión: valoraciones y pruebas",
    "s": "Las valoraciones y las pruebas de página se acumulan porque la conversión alimenta el ranking, así que pide valoraciones después de un logro y prueba un elemento a la vez."
+  },
+  {
+   "en": "Field weight and word order",
+   "src": "3c27fda20222",
+   "n": "Peso de los campos y orden de las palabras",
+   "s": "Pon tu frase más valiosa al inicio del título, en el orden en que la gente la escribe, porque el título pesa más que el subtítulo y el subtítulo más que el campo de palabras clave."
+  },
+  {
+   "en": "Promoted purchases and in-app events",
+   "src": "11573bc8a3e3",
+   "n": "Compras promocionadas y eventos dentro de la app",
+   "s": "Las compras dentro de la app promocionadas y los eventos dentro de la app añaden texto indexado más allá de los 160 caracteres de metadatos, así que nómbralos con términos de búsqueda."
+  },
+  {
+   "en": "Ship, wait, measure",
+   "src": "08bcc63e4054",
+   "n": "Publica, espera, mide",
+   "s": "Cambia los metadatos de iOS solo con una nueva versión, cambia una cosa a la vez y juzga los cambios de ranking después de semanas, no de días."
+  },
+  {
+   "en": "Borrowed velocity",
+   "src": "ef2afee91bbd",
+   "n": "Velocidad prestada",
+   "s": "El orden sigue a las descargas, así que las instalaciones que vienen de anuncios y de tráfico externo pueden subir el ranking orgánico de términos que ya están en tus metadatos."
   }
  ]
 }
