@@ -1,0 +1,373 @@
+{
+ "id": "aso",
+ "title": "App store SEO",
+ "updated": "2026-11-29",
+ "refreshDays": 90,
+ "note": "How the App Store and Google Play decide what shows up and in what order, and how to write and test listings that win narrow searches. Field limits, indexing and features are dated Nov 2026; refresh quarterly, since Apple changed search twice in 2025.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "ios",
+   "label": "App Store text"
+  },
+  {
+   "key": "research",
+   "label": "Keyword research"
+  },
+  {
+   "key": "beyond",
+   "label": "Beyond text"
+  },
+  {
+   "key": "play",
+   "label": "Google Play"
+  },
+  {
+   "key": "conversion",
+   "label": "Conversion"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "How store search ranks",
+   "g": "map",
+   "s": "Text decides which searches you can appear in; downloads, conversion and ratings decide your order among the apps that qualify.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Two stages on both stores:</p><ol style=\"padding-left:18px;margin:0 0 8px\"><li><b>Eligibility</b>: a word must sit in an indexed field. Apple names title, subtitle, keywords and primary category.</li><li><b>Order</b>: behavior. Apple names downloads and ratings and reviews; practitioners add conversion rate and retention.</li></ol><p>The stores differ on text. iOS has a hidden keyword field and ignores the long description. Google Play has no keyword field and reads the full description.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Writing keywords into the iOS description. Apple's product-page guide says not to, and practitioner tests find it isn't indexed.</div><div class=\"trap\"><b>Trap:</b> Chasing head terms with a new app. Eligibility is easy; order goes to apps with install history.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A new exam-prep app can rank for \"patent bar practice questions\" within weeks. It will not crack \"study\" for years.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your app shows up for a keyword but sits at rank 80. Which stage is failing, and what fixes it?",
+     "a": "Order, not eligibility: the text works, so improve conversion, ratings and download velocity, or target a less contested term."
+    },
+    {
+     "q": "Where does the long description count for search on iOS versus Google Play?",
+     "a": "Not on iOS; on Google Play it is indexed and matters."
+    }
+   ]
+  },
+  {
+   "n": "The three iOS text fields",
+   "g": "ios",
+   "s": "Spend app name, subtitle and keyword field as one budget with no repeated words, putting the term you most need in the name.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>As of Nov 2026, per Apple's product-page guide: name and subtitle are up to 30 characters each; the keyword field holds 100 characters of comma-separated terms with no spaces after commas.</p><ul><li>Don't add a plural when the singular is there, or repeat words, category names or \"app\".</li><li>Practitioners find words combine across the three fields within one locale, so single words beat long phrases.</li><li>The 170-character promotional text can change any time but doesn't affect ranking, per Apple.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Competitor names, trademarks or celebrity names in keywords. Apple lists improper keywords as a common rejection cause.</div><div class=\"trap\"><b>Trap:</b> Spaces after commas or a brand word repeated in all three fields: wasted characters.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Name \"Patent Bar Prep: USPTO Exam\", subtitle \"Practice questions and MPEP\", keywords <code>registration,attorney,agent,quiz,flashcards,law,test</code>.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your keyword field holds \"exam prep, exam, practice exams\". What is wrong?",
+     "a": "Spaces after commas, a repeated word and a plural of a word already present; each wastes characters for no gain."
+    },
+    {
+     "q": "You need to change marketing copy weekly without a new build. Which field, and what won't it do?",
+     "a": "Promotional text: editable any time, but it doesn't affect search ranking."
+    }
+   ]
+  },
+  {
+   "n": "Pick keywords you can win",
+   "g": "research",
+   "s": "Target the most specific terms with real demand that your app can rank in the top few for, not the biggest terms.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Score each term on demand, competition and relevance. Apple Ads gives free demand data: its dashboard shows search popularity on a 1-5 scale, and third-party tools expose Apple's underlying 5-100 score. MobileAction estimates about 90% of keywords sit at the floor score of 5, so the floor hides a wide range. FoxData reports niche clusters beat broad terms for indie developers.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Reading a floor score as zero demand. Low-volume, high-intent queries are where small apps win.</div><div class=\"trap\"><b>Trap:</b> Ranking for a term that doesn't describe the app. The installs don't come, and weak conversion drags order.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>\"Texas life and health insurance exam\" has few searches but buyers with a test date; \"insurance\" has volume you can't win.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Two candidate terms: one with high popularity and fifty strong competitors, one with low popularity and three weak ones. Which does a new app target first?",
+     "a": "The low-competition term: a top-three rank on a small term beats rank 60 on a big one."
+    },
+    {
+     "q": "Where can you get Apple's own keyword demand data for free?",
+     "a": "The Apple Ads dashboard, which shows search popularity for terms."
+    }
+   ]
+  },
+  {
+   "n": "Cross-localization",
+   "g": "research",
+   "s": "Each App Store country also indexes secondary locales, so unused locales' keyword fields add room for the main market's language.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>AppTweak and Appfigures map which locales each storefront indexes. In the US, Apple reads English (US) plus Spanish (Mexico) and, per Appfigures, several more such as Russian and Chinese (Simplified). English terms put in the es-MX keyword field can rank in the US store.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Filling a locale you actually serve with another language. Its title and subtitle are what real users of that locale see; AppFollow warns the original region is hurt.</div><div class=\"trap\"><b>Trap:</b> Repeating terms across locales. Practitioners find words combine only within one locale, so each locale needs its own complete set.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A Spanish-learning app serves Mexican Spanish speakers, so es-MX stays real Spanish; spare English terms go into a locale it doesn't serve.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your US keyword field is full. Where can you add 100 more English characters?",
+     "a": "The keyword field of a secondary locale the US store indexes but you don't serve, such as one Appfigures lists."
+    },
+    {
+     "q": "Why is es-MX a bad overflow locale for an app with real Spanish users?",
+     "a": "Its visible metadata is what those users read, so English filler hurts the market you serve."
+    }
+   ]
+  },
+  {
+   "n": "Screenshots and tags",
+   "g": "beyond",
+   "s": "Write screenshot captions as searchable claims, because the App Store now reads them and builds tags from your metadata.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Captions</b>: Appfigures and AppTweak detected that Apple began extracting caption text as ranking metadata in June 2025; Apple's own docs don't say so. The first 1-3 screenshots show in search results when there is no preview video, per Apple.</li><li><b>Tags</b> (WWDC 2025, iOS 26): Apple's language models generate tags from description, category, metadata and screenshots, and humans review them. Developers can only deselect tags in App Store Connect, per AppTweak.</li></ul><p>The iOS description doesn't rank directly but now feeds tags.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Decorative captions (\"Learn smarter\"). They carry no searchable words and don't say what the app does.</div><div class=\"trap\"><b>Trap:</b> Treating tags as editable. You can remove a wrong tag, not request a missing one; fix the metadata instead.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Caption one: \"1,200 USPTO practice questions\". Caption two: \"Every MPEP chapter in 5-minute notes\".</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "An app's tags miss its main feature. What lever do you have?",
+     "a": "Rewrite the description, captions and metadata that tags are generated from; developers can only deselect tags, not add them."
+    },
+    {
+     "q": "Why does the first screenshot matter twice?",
+     "a": "It shows in search results, so it drives conversion, and its caption text is now read as ranking metadata."
+    }
+   ]
+  },
+  {
+   "n": "Pages per search intent",
+   "g": "beyond",
+   "s": "Give each search intent its own store page: Apple's custom product pages and Google Play's custom store listings can now target keywords.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Apple</b>: from July 2025, a custom product page can be assigned keywords from your approved version's set and replaces the default page for those searches. Apple's help says give each page a unique set. AppTweak puts the limit at 70 pages.</li><li><b>Google Play</b>: up to 50 custom store listings, targetable by country, user state or search keyword, per Play Console.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Assigning a keyword the app's metadata doesn't contain. Apple only lets you pick from your approved keywords.</div><div class=\"trap\"><b>Trap:</b> The same keyword on several pages: the store picks one, and you can't predict which.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>One exam-prep app with a patent bar page and a customs broker page, each showing its exam in screenshots and owning its exam's keywords.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "An umbrella app covers five exams. How does one listing serve each exam's searchers?",
+     "a": "A custom product page (or Play custom store listing) per exam, each assigned that exam's keywords with matching screenshots."
+    },
+    {
+     "q": "Which keywords can a custom product page target?",
+     "a": "Only keywords already in the latest approved version's metadata, one page per keyword set."
+    }
+   ]
+  },
+  {
+   "n": "Google Play listing",
+   "g": "play",
+   "s": "On Google Play every keyword lives in visible copy, so write title, short description and full description for people and let natural keyword use do the indexing.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>As of Nov 2026: title up to 30 characters, short description 80, full description 4,000, per Google's Play Console help pages. With no keyword field, the full description is indexed; AppTweak notes Google favors naturally structured text. Google's metadata policy bans the following:</p><ul><li>ranking or performance claims (\"#1\", \"best\")</li><li>price or promo text and emoji in titles</li><li>ALL CAPS unless it's the brand</li><li>repetitive or unrelated keywords</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Pasting iOS keyword lists into the description. Google calls repetitive keywords a policy violation, and Google warns it can get an app suspended.</div><div class=\"trap\"><b>Trap:</b> Repeating the short description in the full one, which Google's best-practice page advises against.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Short description: \"Pass the patent bar: practice questions and MPEP notes.\" The main term appears once, in a sentence.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your Play title is \"#1 Patent Bar Prep - 50% OFF\". What gets flagged?",
+     "a": "The ranking claim and the promotional price; both are banned in Play metadata."
+    },
+    {
+     "q": "Why does a Play listing put keywords in the full description when an iOS listing doesn't?",
+     "a": "Google Play indexes the full description and has no keyword field; iOS ignores the description for search."
+    }
+   ]
+  },
+  {
+   "n": "Conversion: ratings and tests",
+   "g": "conversion",
+   "s": "Ratings and page tests compound because conversion feeds ranking, so ask for ratings after a success and test one asset at a time.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Ratings</b>: the system shows Apple's review prompt at most 3 times in 365 days per user, so trigger it after a win. Summary ratings are per territory and can be reset with a new version; Apple warns fewer ratings can deter downloads. LLM review summaries refresh at least weekly.</li><li><b>Tests</b>: Apple's product page optimization runs up to 3 treatments of icon, screenshots or preview for up to 90 days. Google Play has store listing experiments.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> A \"Rate us\" button wired to the system prompt. After three shows it does nothing.</div><div class=\"trap\"><b>Trap:</b> Changing icon and screenshots in one treatment: a win can't be traced to either.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Prompt after a passing quiz score, not at launch. Test caption wording alone before testing the icon.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "When should an exam-prep app call the rating prompt?",
+     "a": "After a success moment such as a passed practice test, since the system shows it at most three times a year."
+    },
+    {
+     "q": "An icon test with three treatments hasn't concluded at day 90. What do you change?",
+     "a": "Fewer treatments or a higher traffic share; tests end at 90 days."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Apple: Creating your product page",
+   "url": "https://developer.apple.com/app-store/product-page/"
+  },
+  {
+   "title": "Apple: App Store search",
+   "url": "https://developer.apple.com/app-store/search"
+  },
+  {
+   "title": "Apple: Custom product pages",
+   "url": "https://developer.apple.com/app-store/custom-product-pages"
+  },
+  {
+   "title": "App Store Connect Help: Configure multiple product page versions",
+   "url": "https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions"
+  },
+  {
+   "title": "Apple: Product page optimization",
+   "url": "https://developer.apple.com/app-store/product-page-optimization"
+  },
+  {
+   "title": "Apple: Ratings, reviews and responses",
+   "url": "https://developer.apple.com/app-store/responding-to-reviews/"
+  },
+  {
+   "title": "Apple Ads: Keyword recommendations and search popularity",
+   "url": "https://ads.apple.com/app-store/best-practices/recommendations"
+  },
+  {
+   "title": "Appfigures: The biggest App Store algorithm change (screenshot captions)",
+   "url": "https://appfigures.com/resources/guides/app-store-algorithm-update-2025"
+  },
+  {
+   "title": "Appfigures: 10x your keyword list with secondary localizations",
+   "url": "https://appfigures.com/resources/guides/extend-keyword-list"
+  },
+  {
+   "title": "AppTweak: Cross-localization on the App Store",
+   "url": "https://www.apptweak.com/en/aso-blog/how-to-benefit-from-cross-localization-on-the-app-store"
+  },
+  {
+   "title": "AppTweak: WWDC 2025 recap for ASO",
+   "url": "https://www.apptweak.com/en/aso-blog/apple-wwdc-2025-recap"
+  },
+  {
+   "title": "AppTweak: Guide to custom product pages",
+   "url": "https://www.apptweak.com/en/aso-blog/guide-to-custom-product-pages-cpp"
+  },
+  {
+   "title": "AppTweak: Google Play Store optimization guide",
+   "url": "https://www.apptweak.com/en/aso-blog/aso-for-google-play-app-store-optimization-guide-for-android"
+  },
+  {
+   "title": "TechCrunch: Apple will use AI to tag apps on the App Store",
+   "url": "https://techcrunch.com/2025/06/11/at-wwdc-apple-says-it-will-use-ai-to-tag-apps-to-improve-discoverability-on-the-app-store"
+  },
+  {
+   "title": "MobileAction: Apple search popularity decoded",
+   "url": "https://www.mobileaction.co/blog/apple-search-popularity-decoded/"
+  },
+  {
+   "title": "FoxData: App Store algorithm changes in 2026",
+   "url": "https://foxdata.com/en/blogs/app-store-algorithm-changes-in-2026-what-you-need-to-know/"
+  },
+  {
+   "title": "AppFollow: Expanding iOS localization for the USA",
+   "url": "https://appfollow.io/blog/how-to-expand-on-iOS-localization-for-usa"
+  },
+  {
+   "title": "Google Play: Metadata policy",
+   "url": "https://support.google.com/googleplay/android-developer/answer/9898842"
+  },
+  {
+   "title": "Google Play: Best practices for your store listing",
+   "url": "https://support.google.com/googleplay/android-developer/answer/13393723"
+  },
+  {
+   "title": "Google Play Console: Custom store listings",
+   "url": "https://play.google.com/console/about/customstorelistings/"
+  }
+ ]
+}
