@@ -1,7 +1,7 @@
 {
  "id": "aso",
  "title": "App store SEO",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "refreshDays": 90,
  "note": "How the App Store and Google Play decide what shows up and in what order, and how to write and test listings that win narrow searches. Field limits, indexing and features are dated Nov 2026; refresh quarterly, since Apple changed search twice in 2025.",
  "groups": [
@@ -28,6 +28,10 @@
   {
    "key": "conversion",
    "label": "Conversion"
+  },
+  {
+   "key": "measure",
+   "label": "Measure and velocity"
   }
  ],
  "concepts": [
@@ -38,7 +42,7 @@
    "x": [
     {
      "t": "Model",
-     "b": "<p>Two stages on both stores:</p><ol style=\"padding-left:18px;margin:0 0 8px\"><li><b>Eligibility</b>: a word must sit in an indexed field. Apple names title, subtitle, keywords and primary category.</li><li><b>Order</b>: behavior. Apple names downloads and ratings and reviews; practitioners add conversion rate and retention.</li></ol><p>The stores differ on text. iOS has a hidden keyword field and ignores the long description. Google Play has no keyword field and reads the full description.</p>",
+     "b": "<p>Two stages on both stores:</p><ol style=\"padding-left:18px;margin:0 0 8px\"><li><b>Eligibility</b>: a word must sit in an indexed field. Apple names title, subtitle, keywords and the primary and secondary categories.</li><li><b>Order</b>: behavior. Apple names downloads and ratings and reviews; practitioners add conversion rate and retention.</li></ol><p>The stores differ on text. iOS has a hidden keyword field and ignores the long description. Google Play has no keyword field and reads the full description.</p>",
      "c": []
     },
     {
@@ -92,6 +96,38 @@
     {
      "q": "You need to change marketing copy weekly without a new build. Which field, and what won't it do?",
      "a": "Promotional text: editable any time, but it doesn't affect search ranking."
+    }
+   ]
+  },
+  {
+   "n": "Field weight and word order",
+   "g": "ios",
+   "s": "Put your most valuable phrase at the front of the title, in the order people type it, because the title outweighs the subtitle and the subtitle outweighs the keyword field.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Practitioner consensus (App Radar, AppFollow) ranks the fields by weight: the title is strongest, then the subtitle; the keyword field adds coverage, not power.</p><ul><li>Word order counts: an Appfigures keyword teardown found that reversing a phrase's order cut the weight the algorithm gave it.</li><li>Practitioners report the developer name is indexed too. Apple names categories as relevance inputs.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Brand first in the title of an unknown app. No one searches the brand yet, so the strongest slot earns nothing.</div><div class=\"trap\"><b>Trap:</b> Splitting the core phrase across fields. Words still combine, but an exact phrase in the title ranks higher.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>\"Patent Bar Prep: USPTO Exam\" beats \"Acme: Exam Prep for Patent Bar\". The searched phrase leads, in search order.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your title is \"Acme: Exam Prep for Patent Bar\". What change gains the most rank for \"patent bar prep\"?",
+     "a": "Lead with the exact phrase, as in \"Patent Bar Prep: Acme\", since the title is the heaviest field and order matters."
+    },
+    {
+     "q": "A term matters but won't fit the title. Subtitle or keyword field?",
+     "a": "Subtitle: practitioners weigh it above the keyword field, which mainly adds coverage."
     }
    ]
   },
@@ -224,6 +260,38 @@
    ]
   },
   {
+   "n": "Promoted purchases and in-app events",
+   "g": "beyond",
+   "s": "Promoted in-app purchases and in-app events add indexed text beyond the 160 metadata characters, so name them with search terms.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Promoted IAPs</b>: Apple says they can appear in search results. Their display name (30 characters) is indexed, per Checkaso and Netpeak; up to 20 at a time. A practitioner analysis found they match only exact phrases and don't combine with other fields.</li><li><b>In-app events</b>: name (30) and short description (50) are indexed, per AppTweak. Up to 10 can be created and 5 published at once. Per Apple, an event card replaces screenshots in search for people who already downloaded the app.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Vague purchase names like \"Pack 1\". Apple advises names that describe the content.</div><div class=\"trap\"><b>Trap:</b> Counting on events to win new users. In search they show to past downloaders; new users still see screenshots.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A promoted IAP named \"Patent Bar Question Bank\" and an event \"Patent Bar Mock Exam Week\" add two indexed phrases.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your metadata is full and you need one more exact phrase indexed. Name two places.",
+     "a": "A promoted in-app purchase display name and an in-app event name or short description."
+    },
+    {
+     "q": "Who sees an in-app event card in search results?",
+     "a": "Mainly people who already downloaded the app; those who haven't see the screenshots."
+    }
+   ]
+  },
+  {
    "n": "Google Play listing",
    "g": "play",
    "s": "On Google Play every keyword lives in visible copy, so write title, short description and full description for people and let natural keyword use do the indexing.",
@@ -284,6 +352,70 @@
     {
      "q": "An icon test with three treatments hasn't concluded at day 90. What do you change?",
      "a": "Fewer treatments or a higher traffic share; tests end at 90 days."
+    }
+   ]
+  },
+  {
+   "n": "Ship, wait, measure",
+   "g": "measure",
+   "s": "Change iOS metadata only with a release, change one thing at a time, and judge rank changes after weeks, not days.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li>Name, subtitle and keywords change only with a new version. A reply on Apple's developer forums puts search re-indexing at 24-48 hours after release.</li><li>Practitioners generally agree ranks settle about 4 weeks after a new build, per AppTweak, which advises metadata updates every 4-6 weeks at most.</li><li>New-app boost is disputed: AppTweak and Sensor Tower describe a 7-day launch boost; Sonar's 2026 data on 34 apps found none in tracked keyword ranks. Launch with the full keyword set either way.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Changing title, keywords and screenshots in one release. A rank move can't be traced to any of them.</div><div class=\"trap\"><b>Trap:</b> Reverting after 3 days. Ranks are still settling, so you undo changes before they work.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Keep a release log: date, fields changed, and the target terms' ranks before, at 2 weeks and at 4 weeks.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "You changed the keyword field 5 days ago and ranks dropped. What do you do?",
+     "a": "Wait: ranks take about 4 weeks to settle after a build, so judge at 2 and 4 weeks before reverting."
+    },
+    {
+     "q": "Why launch v1.0 with a fully built keyword set rather than adding terms later?",
+     "a": "Every change needs a release and weeks to settle, and any launch boost only helps terms already in the metadata."
+    }
+   ]
+  },
+  {
+   "n": "Borrowed velocity",
+   "g": "measure",
+   "s": "Order follows downloads, so installs from ads and outside traffic can lift organic rank for terms that are already in your metadata.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Practitioners at SplitMetrics, RevenueCat and Tenjin report that Apple Ads installs on a keyword lift its organic rank; Apple hasn't confirmed a direct link. Practitioner write-ups say the lift is small unless the keyword is in the title, subtitle or keyword field. Apple Ads' search terms report shows the real queries that convert, which become keyword candidates.</p><div class=\"synth\"><b>Synthesis:</b> outside traffic such as short videos adds installs the same way; send it to the page that matches its intent.</div>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Paying for traffic before the page converts. RevenueCat advises fixing conversion first, since paid installs magnify it either way.</div><div class=\"trap\"><b>Trap:</b> Bidding on terms not in your metadata, which wastes the organic lift.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A small exact-match campaign on \"patent bar practice\" tests conversion, then the term moves into the subtitle.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "You bid on a term and organic rank didn't move. What's the likely gap?",
+     "a": "The term isn't in the title, subtitle or keyword field, which practitioners report the lift depends on."
+    },
+    {
+     "q": "Where do you find search queries that already convert for your app?",
+     "a": "The Apple Ads search terms report."
     }
    ]
   }
@@ -368,6 +500,66 @@
   {
    "title": "Google Play Console: Custom store listings",
    "url": "https://play.google.com/console/about/customstorelistings/"
+  },
+  {
+   "title": "Apple: Promoting your In-App Purchases",
+   "url": "https://developer.apple.com/app-store/promoting-in-app-purchases"
+  },
+  {
+   "title": "Apple: In-App Events",
+   "url": "https://developer.apple.com/app-store/in-app-events"
+  },
+  {
+   "title": "Apple Developer Forums: app not showing in search after update",
+   "url": "https://developer.apple.com/forums/thread/805017"
+  },
+  {
+   "title": "AppTweak: How often should you update your App Store metadata",
+   "url": "https://www.apptweak.com/en/aso-blog/how-often-should-you-update-your-app-store-metadata"
+  },
+  {
+   "title": "AppTweak: Strategies and best practices for in-app events",
+   "url": "https://www.apptweak.com/en/aso-blog/strategies-best-practices-for-ios-15-in-app-events"
+  },
+  {
+   "title": "Sensor Tower: Why keyword rankings drop seven days after launch",
+   "url": "https://sensortower.com/blog/why-app-store-keyword-rankings-drop-dramatically-seven-days-after-launch"
+  },
+  {
+   "title": "Sonar: New app boost, does the App Store give one?",
+   "url": "https://trysonar.app/blog/app-store-new-app-boost"
+  },
+  {
+   "title": "Appfigures: Keyword teardown #57, keyword placement and ratings",
+   "url": "https://appfigures.com/resources/keyword-teardowns/57-remote-jobs"
+  },
+  {
+   "title": "App Radar: App Store ranking and keywords",
+   "url": "https://appradar.com/academy/app-store-ranking-and-keywords"
+  },
+  {
+   "title": "AppFollow: Best practices of App Store search",
+   "url": "https://appfollow.io/blog/best-practices-of-aso-search"
+  },
+  {
+   "title": "Netpeak: Promoted in-app purchases",
+   "url": "https://www.netpeak.net/blog/promoted-in-app-purchases-in-the-app-store-how-to-promote-and-optimize-in-app-purchases/"
+  },
+  {
+   "title": "Keyphrases in App Store search (Medium)",
+   "url": "https://medium.com/app-store-optimization-aso/keyphrases-in-the-app-store-search-how-the-search-engine-looks-for-them-89fa5acc0e6e"
+  },
+  {
+   "title": "SplitMetrics: Apple Ads and ASO",
+   "url": "https://splitmetrics.com/blog/app-store-optimization-aso-apple-search-ads-synergy"
+  },
+  {
+   "title": "RevenueCat: How paid campaigns affect organic traffic",
+   "url": "https://www.revenuecat.com/blog/growth/how-paid-campaigns-affect-your-apps-organic-traffic"
+  },
+  {
+   "title": "AppsOps: Apple Search Ads halo effect",
+   "url": "https://appsops.store/news/apple-search-ads-organic-aso-halo-2026"
   }
  ]
 }

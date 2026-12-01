@@ -24,7 +24,7 @@ The summary `s` is the rule, one sentence.
 3. Not derivable: if it follows from an existing concept, it becomes a card on that concept.
 4. Evidence graded: research, practitioner consensus, or opinion. Opinion-only enters as a reusable lens, one concept at most.
 5. Fits the template: 250 words, 3 cards.
-6. Worth about 10 minutes of future review, and at the cap (`build/limits.json`, 150 concepts) something of lower value leaves.
+6. Worth about 10 minutes of future review, and at the cap (`build/limits.json`, 154 concepts) something of lower value leaves.
 
 `build/limits.json` holds the limits and per-topic targets; tests enforce them for every topic listed under `enforced`.
 
