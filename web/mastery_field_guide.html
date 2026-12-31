@@ -808,7 +808,7 @@ function setTopic(id){
   tabsEl.querySelectorAll(".tab").forEach(b => { const on = b.dataset.id === id; b.setAttribute("aria-selected", String(on)); });
   try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
   renderNote(); renderRead();
-  document.getElementById("resetLabel").textContent = "Reset progress for " + TOPIC_BY_ID[id].title;
+  document.getElementById("resetLabel").textContent = "Reset progress for " + TOPIC_BY_ID[id].title + (TOPIC_BY_ID[id].concepts.some(c => c.ref) ? " (its cards are reset in the topics too)" : "");
   if (ui.mode === "study") startSession();
   if (ui.mode === "listen") renderListen();
 }
