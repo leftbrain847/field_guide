@@ -1,0 +1,55 @@
+{
+ "topic": "graphs",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from.",
+ "concepts": [
+  {
+   "en": "Things and statements",
+   "src": "3754d01f0bf8",
+   "n": "Cosas y afirmaciones",
+   "s": "Un grafo de conocimiento guarda cosas con identificadores permanentes y afirmaciones que las conectan, así que los nuevos tipos de datos no necesitan tablas nuevas."
+  },
+  {
+   "en": "Facts about facts",
+   "src": "b6c28dc62b38",
+   "n": "Datos sobre los datos",
+   "s": "Deja que cada afirmación lleve cuándo fue cierta, quién lo dice y qué rango tiene, y la historia y el desacuerdo podrán convivir."
+  },
+  {
+   "en": "Identity apart from names",
+   "src": "d27ae4761bb4",
+   "n": "La identidad aparte de los nombres",
+   "s": "Dale a cada cosa un identificador que nunca cambie y no signifique nada, y trata su nombre, lugar y ortografía como datos que sí pueden cambiar."
+  },
+  {
+   "en": "Classes that reason",
+   "src": "f2f277037fd4",
+   "n": "Clases que razonan",
+   "s": "Indica qué tipo de cosa es algo y cómo se anidan los tipos, y las preguntas sobre el tipo amplio encontrarán todo lo que hay debajo."
+  },
+  {
+   "en": "Missing isn't false",
+   "src": "62bb15a95186",
+   "n": "Que falte no significa que sea falso",
+   "s": "En un grafo abierto, un dato ausente solo significa que nadie lo ha dicho, así que marca las partes donde prometes estar completo."
+  },
+  {
+   "en": "Shapes and a short property list",
+   "src": "382eec6ce779",
+   "n": "Formas y una lista corta de propiedades",
+   "s": "La libertad necesita dos reglas: una lista pequeña y aprobada de propiedades, y una forma para cada clase que diga qué debe estar presente."
+  },
+  {
+   "en": "Graph or tables",
+   "src": "631e35fa958d",
+   "n": "Grafo o tablas",
+   "s": "Usa un grafo cuando las conexiones son la pregunta y los tipos siguen cambiando, y tablas cuando la forma es estable y la pregunta es una suma."
+  },
+  {
+   "en": "Compile the graph, pin the version",
+   "src": "4ee4ab035b0d",
+   "n": "Compila el grafo, fija la versión",
+   "s": "Mantén el grafo como fuente de la verdad, genera a partir de él archivos o tablas simples y deja que cada usuario elija cuándo tomar la nueva versión."
+  }
+ ]
+}

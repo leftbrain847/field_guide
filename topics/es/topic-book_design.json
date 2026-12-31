@@ -1,0 +1,55 @@
+{
+ "topic": "book_design",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from.",
+ "concepts": [
+  {
+   "en": "The fight against complexity",
+   "src": "1cd9e3df9469",
+   "n": "La lucha contra la complejidad",
+   "s": "La complejidad es todo lo que hace que el software sea difícil de entender o de cambiar, y diseñar es el trabajo de mantenerla a raya."
+  },
+  {
+   "en": "Deep modules",
+   "src": "f7d2266cb645",
+   "n": "Módulos profundos",
+   "s": "Los mejores módulos esconden mucho trabajo detrás de una interfaz pequeña y sencilla."
+  },
+  {
+   "en": "Information hiding and leakage",
+   "src": "e8b25f573622",
+   "n": "Ocultar información y evitar fugas",
+   "s": "Dale a cada decisión de diseño un solo módulo que la conozca, porque una decisión conocida en dos lugares hay que cambiarla en dos lugares."
+  },
+  {
+   "en": "General interface, today's features",
+   "src": "6147acbe0176",
+   "n": "Interfaz general, funciones de hoy",
+   "s": "Construye solo lo que necesitas ahora, detrás de una interfaz lo bastante general para que la próxima necesidad no la cambie."
+  },
+  {
+   "en": "Pull complexity down",
+   "src": "ddb75478e7ad",
+   "n": "Empuja la complejidad hacia abajo",
+   "s": "Cuando algo es difícil, deja que el módulo lo absorba, porque un módulo tiene muchos usuarios y pocos autores."
+  },
+  {
+   "en": "Define errors out of existence",
+   "src": "babc2e5b0e20",
+   "n": "Define los errores fuera de existencia",
+   "s": "Redefine lo que significa una operación para que el caso especial sea comportamiento normal y nadie tenga que manejarlo."
+  },
+  {
+   "en": "Strategic programming",
+   "src": "f311e8af4c2d",
+   "n": "Programación estratégica",
+   "s": "Que el código funcione no es la meta; busca un buen diseño que además funcione, y págalo poco a poco."
+  },
+  {
+   "en": "Design it twice, write it down first",
+   "src": "0cdf6908e396",
+   "n": "Diséñalo dos veces y escríbelo primero",
+   "s": "Esboza al menos dos diseños muy distintos y escribe el comentario de la interfaz antes que el código, porque ambos muestran una mala idea cuando todavía es barata."
+  }
+ ]
+}

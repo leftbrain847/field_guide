@@ -13,7 +13,7 @@ await p.click('.cat[data-key="venture"]'); await p.click('.tab[data-id="bookshel
 check((await p.textContent('.tab[data-id="bookshelf"]')) === 'Running a company', 'the shelf topic is named for its subject');
 await p.click('#lensBooks'); await p.waitForTimeout(100);
 check(await p.isHidden('#cats') && await p.isHidden('#tabs') && await p.isVisible('#bookPick'), 'Books shows one picker in place of the tiles');
-const n = await p.evaluate(() => SHELF.length); check(await p.locator('#bookPick option').count() === n && n >= 9, n + ' books listed');
+const n = await p.evaluate(() => SHELF.length); check(await p.locator('#bookPick option').count() === n && n >= 14, n + ' books listed');
 await p.selectOption('#bookPick', 'book_output'); await p.waitForTimeout(100);
 check(await p.locator('#list details.concept').count() === 3, 'High Output Management gathers its three concepts');
 await p.click('#list details.concept summary'); await shot('book');

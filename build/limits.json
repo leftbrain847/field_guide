@@ -18,7 +18,12 @@
     "gtm": 13,
     "venture": 11,
     "bookshelf": 12,
-    "aso": 12
+    "aso": 12,
+    "softdesign": 10,
+    "graphs": 8,
+    "book_design": 8,
+    "book_legacy": 7,
+    "book_data": 10
   },
   "enforced": [
     "eq",
@@ -31,6 +36,11 @@
     "databricks",
     "workato",
     "powerautomate",
-    "aso"
+    "aso",
+    "softdesign",
+    "graphs",
+    "book_design",
+    "book_legacy",
+    "book_data"
   ]
 }

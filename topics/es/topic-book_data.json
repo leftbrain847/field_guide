@@ -1,0 +1,67 @@
+{
+ "topic": "book_data",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from.",
+ "concepts": [
+  {
+   "en": "Reliable, scalable, maintainable",
+   "src": "5bf757e1b683",
+   "n": "Confiable, escalable, mantenible",
+   "s": "Todo sistema de datos intercambia confiabilidad, escala y facilidad de cambio, así que pregunta cuánto cuesta una opción antes de preguntar cuál herramienta es la mejor."
+  },
+  {
+   "en": "Percentiles, not averages",
+   "src": "0f026cdfa617",
+   "n": "Percentiles, no promedios",
+   "s": "Describe la velocidad con percentiles, porque un promedio esconde las solicitudes lentas que la gente sí siente."
+  },
+  {
+   "en": "Pick the model by its relationships",
+   "src": "3e4f648a453d",
+   "n": "Elige el modelo por sus relaciones",
+   "s": "Los documentos sirven para árboles autocontenidos, las tablas para hechos de muchos a muchos y los grafos para datos donde las conexiones son lo importante."
+  },
+  {
+   "en": "Storage engines",
+   "src": "b4d653838401",
+   "n": "Motores de almacenamiento",
+   "s": "Cada índice acelera las lecturas y frena las escrituras, y el motor que hay debajo decide cómo se hace ese intercambio."
+  },
+  {
+   "en": "Change formats without breaking readers",
+   "src": "f50feb6e1d0a",
+   "n": "Cambia los formatos sin romper a los lectores",
+   "s": "El código viejo y el nuevo siempre conviven, así que todo cambio de formato debe funcionar en ambas direcciones."
+  },
+  {
+   "en": "Replication and lag",
+   "src": "24b0361f4b85",
+   "n": "Replicación y retraso",
+   "s": "Las copias te mantienen funcionando y cerca de los usuarios, y el precio es que las copias no coinciden por un rato."
+  },
+  {
+   "en": "Sharding and hot spots",
+   "src": "14350d5167b8",
+   "n": "Fragmentación y puntos calientes",
+   "s": "Divide los datos por una clave que reparta la carga y coincida con tus preguntas, porque rara vez tendrás ambas cosas para todas las preguntas."
+  },
+  {
+   "en": "Isolation and its gaps",
+   "src": "1a5cfa473bd1",
+   "n": "El aislamiento y sus huecos",
+   "s": "Los niveles de aislamiento son listas de los errores que la base de datos todavía permite, así que conoce cuáles deja pasar el tuyo."
+  },
+  {
+   "en": "Assume doubt",
+   "src": "1f5d83eabd61",
+   "n": "Asume la duda",
+   "s": "En una red no puedes distinguir lo lento de lo muerto, y los relojes no coinciden, así que diseña para no saber."
+  },
+  {
+   "en": "Logs and derived data",
+   "src": "f17bd65f47b7",
+   "n": "Bitácoras y datos derivados",
+   "s": "Escribe cada cambio una sola vez en una bitácora ordenada y deja que los demás sistemas se reconstruyan a partir de ella."
+  }
+ ]
+}

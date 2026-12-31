@@ -1,0 +1,49 @@
+{
+ "topic": "book_legacy",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from.",
+ "concepts": [
+  {
+   "en": "Legacy code is code without tests",
+   "src": "5566c6feb112",
+   "n": "El código heredado es código sin pruebas",
+   "s": "Sin pruebas no puedes saber si un cambio mejoró o empeoró las cosas, así que primero pon bajo prueba la parte que vas a cambiar."
+  },
+  {
+   "en": "Four reasons to change code",
+   "src": "6fa59992d6ba",
+   "n": "Cuatro razones para cambiar código",
+   "s": "Nombra cuál de cuatro cosas estás haciendo, agregar, corregir, reestructurar o acelerar, y haz una a la vez."
+  },
+  {
+   "en": "Characterization tests",
+   "src": "59e154ee05d1",
+   "n": "Pruebas de caracterización",
+   "s": "Escribe pruebas que registren lo que el código hace hoy, bien o mal, para que cualquier cambio de comportamiento se note."
+  },
+  {
+   "en": "Seams",
+   "src": "d47f7ccc8653",
+   "n": "Costuras",
+   "s": "Una costura es un lugar donde puedes cambiar lo que hace el programa sin editar el código en ese lugar."
+  },
+  {
+   "en": "Effect sketches and pinch points",
+   "src": "c61d0372d84c",
+   "n": "Bocetos de efectos y puntos de estrangulamiento",
+   "s": "Antes de probar, dibuja hasta dónde llega tu cambio y luego prueba donde esos caminos se estrechan."
+  },
+  {
+   "en": "Sprout and wrap",
+   "src": "73de1519cdc4",
+   "n": "Brotar y envolver",
+   "s": "Cuando todavía no puedes probar el código viejo, pon el comportamiento nuevo en código nuevo y probado, y toca el viejo en una sola línea."
+  },
+  {
+   "en": "Safe edits without a net",
+   "src": "d3d9db2f2282",
+   "n": "Ediciones seguras sin red",
+   "s": "Cuando tengas que editar antes de tener pruebas, haz movimientos tan pequeños y mecánicos que no puedan cambiar el comportamiento."
+  }
+ ]
+}

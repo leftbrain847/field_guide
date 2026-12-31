@@ -1,0 +1,273 @@
+{
+ "id": "book_legacy",
+ "title": "Working Effectively with Legacy Code",
+ "updated": "2026-12-30",
+ "refreshDays": 365,
+ "note": "How to change code you are afraid to touch. Built from published notes and summaries, not the book's text. Its examples are in C++, Java and C#; the moves carry over. Refresh yearly.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "tests",
+   "label": "Get it under test"
+  },
+  {
+   "key": "change",
+   "label": "Make the change"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "Legacy code is code without tests",
+   "g": "map",
+   "s": "Without tests you can't tell whether a change made things better or worse, so get the part you're changing under test first.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>The loop:</p><ol style=\"padding-left:18px;margin:0 0 8px\"><li>Find where to change.</li><li>Find where to test.</li><li>Break the dependencies in the way.</li><li>Write tests for what it does now.</li><li>Change it, then clean up.</li></ol><p><b>The dilemma</b>: you need tests to change code safely, and often must change code to get tests in. Make those first edits tiny and dull.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> <b>Edit and pray</b>: working carefully and hoping. Care doesn't detect mistakes.</div><div class=\"trap\"><b>Trap:</b> Trying to cover the whole system. Cover what you're about to change.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Before touching a 2,000-line billing procedure, capture its output for 50 real invoices. Now an edit that shifts one total shows up at once.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "How does Feathers define legacy code?",
+     "a": "Code without tests, whatever its age."
+    },
+    {
+     "q": "What is the legacy code dilemma?",
+     "a": "You need tests to change code safely, but must change code to get tests in place."
+    }
+   ]
+  },
+  {
+   "n": "Four reasons to change code",
+   "g": "map",
+   "s": "Name which of four things you're doing, adding, fixing, restructuring or speeding up, and do one at a time.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Feature</b>: new behavior.</li><li><b>Bug fix</b>: changed behavior.</li><li><b>Refactoring</b>: same behavior, better structure.</li><li><b>Optimizing</b>: same behavior, less time or memory.</li></ul><p>In all four, most behavior must stay the same. That unchanged part is the hard one to protect.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Restructuring and fixing in one edit. When a result moves, you can't tell which did it.</div><div class=\"trap\"><b>Trap:</b> Calling a rewrite a refactor when outputs change.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A pull request renames columns, splits a query and fixes a rounding bug. Split it in three: the first two must change no numbers, and the third must change only the rounding.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What do refactoring and optimizing have in common?",
+     "a": "Behavior must stay exactly the same."
+    },
+    {
+     "q": "Why avoid fixing a bug while refactoring?",
+     "a": "If an output changes, you can't tell whether the fix or the restructuring caused it."
+    }
+   ]
+  },
+  {
+   "n": "Characterization tests",
+   "g": "tests",
+   "s": "Write tests that record what the code does today, right or wrong, so any change in behavior shows.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>How: call the code, assert something you know is wrong, let the failure tell you the real answer, and put that answer in the test. Repeat until the part you'll change is covered.</p><p>Also called golden master, snapshot or approval tests.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Correcting a bug as you find it. Record it, flag it, fix it separately; someone may depend on it.</div><div class=\"trap\"><b>Trap:</b> Updating the recorded answer whenever it fails. The test then approves anything.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>You expect a discount function to return 0 for a negative amount. The test says it returns −5. Write down −5, then ask whether anyone relies on it.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Is a characterization test a check that code is correct?",
+     "a": "No: it records current behavior, bugs included."
+    },
+    {
+     "q": "You find a bug while writing one. What do you do?",
+     "a": "Record the behavior as it is, flag it, and fix it as a separate change."
+    }
+   ]
+  },
+  {
+   "n": "Seams",
+   "g": "tests",
+   "s": "A seam is a place where you can change what the program does without editing the code at that place.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Every seam has an <b>enabling point</b>, where you choose which behavior runs. Kinds: passing in a different object, linking a different library, or a build-time switch. Object seams are the clearest.</p><p>They serve two needs: <b>sensing</b>, seeing what the code did, and <b>separation</b>, running it without the database or network.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Creating the clock, database or random number inside the function. There is no place to swap it.</div><div class=\"trap\"><b>Trap:</b> Hiding switches in build settings nobody sees.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A function that calls <code>now()</code> can't be tested at midnight. One that takes the time as an argument can.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What is an enabling point?",
+     "a": "The place where you decide which behavior a seam uses."
+    },
+    {
+     "q": "What two reasons make you break a dependency for a test?",
+     "a": "Sensing what the code did, and separating it from things it can't run without."
+    }
+   ]
+  },
+  {
+   "n": "Effect sketches and pinch points",
+   "g": "tests",
+   "s": "Before testing, draw what your change can reach, then test where those paths narrow.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Effects travel three ways: return values, objects changed in place, and shared or global data. Draw a bubble for each thing affected and an arrow to what it affects.</p><p>A <b>pinch point</b> is a narrow spot that many effects pass through. A few tests there cover a wide change.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Following only return values. Changes to shared objects are the ones that surprise you.</div><div class=\"trap\"><b>Trap:</b> Keeping only pinch-point tests forever. They are broad; add small tests as you split the code.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Twelve functions feed an invoice, and all of them pass through <code>total()</code>. Testing that one method guards the lot while you rework them.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Name the three ways an effect travels.",
+     "a": "Return values, objects modified in place, and shared or global data."
+    },
+    {
+     "q": "What makes a pinch point valuable?",
+     "a": "A few tests there detect changes in many places."
+    }
+   ]
+  },
+  {
+   "n": "Sprout and wrap",
+   "g": "change",
+   "s": "When you can't test the old code yet, put the new behavior in new, tested code and touch the old in one line.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Sprout</b>: write a new function or class, test it, call it from the old code.</li><li><b>Wrap</b>: rename the old method, and give its name to a new one that calls it and adds the extra step before or after.</li></ul><p>Sprout when the new work is a distinct step in the middle. Wrap when it happens alongside the whole.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Stopping there for good. The old code is no better, and logic ends up scattered.</div><div class=\"trap\"><b>Trap:</b> Sprouting something that needs the old code's private state. Pass in what it needs.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>An import job must now drop duplicates. Write and test <code>unique_rows(rows)</code>, then add one call. The 600 lines around it stay as they were.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "You must log every payment made by an untested method. Sprout or wrap?",
+     "a": "Wrap: the logging happens alongside the whole call."
+    },
+    {
+     "q": "What is the main cost of sprouting?",
+     "a": "The old code stays untested and the design gets harder to follow."
+    }
+   ]
+  },
+  {
+   "n": "Safe edits without a net",
+   "g": "change",
+   "s": "When you must edit before tests exist, make moves so small and mechanical that they can't change behavior.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Preserve signatures</b>: move whole parameter lists by copy and paste.</li><li><b>Lean on the compiler</b>: change a type and let the errors list every place to visit.</li><li><b>One goal per edit</b>: note other ideas for later.</li><li><b>Scratch refactoring</b>: restructure freely to understand the code, then throw it all away.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Keeping the scratch version. It was for learning, and nothing checked it.</div><div class=\"trap\"><b>Trap:</b> Trusting the compiler for logic. It finds missing names, never wrong ones.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>You don't understand a 900-line method. Spend an hour splitting and renaming it, revert everything, and start the real change with a map in your head.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What do you do with a scratch refactoring?",
+     "a": "Revert it: its product is your understanding."
+    },
+    {
+     "q": "How can a compiler help you find every use of something?",
+     "a": "Change or remove it, and the errors list the places."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Understand Legacy Code: the key points of the book",
+   "url": "https://understandlegacycode.com/blog/key-points-of-working-effectively-with-legacy-code/"
+  },
+  {
+   "title": "Jeremy W. Sherman: notes on chapters 11, 15, 17 and 20",
+   "url": "https://gist.github.com/jeremy-w/6986692"
+  },
+  {
+   "title": "jonnyjava: summary by chapter",
+   "url": "https://gist.github.com/jonnyjava/42883d4e464167f81e2ee60a488a5ded"
+  },
+  {
+   "title": "Drew University: notes (four reasons to change, seams, the procedure)",
+   "url": "https://uknow.drew.edu/confluence/x/Io_S"
+  },
+  {
+   "title": "Andrea Angella: review (pinch points, sprout and wrap)",
+   "url": "https://andrea-angella.blogspot.com/2014/03/book-working-effectively-with-legacy.html"
+  },
+  {
+   "title": "InfoQ podcast: Michael Feathers looks back at the book",
+   "url": "https://www.infoq.com/podcasts/working-effectively-legacy-code/"
+  }
+ ]
+}

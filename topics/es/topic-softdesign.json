@@ -1,0 +1,67 @@
+{
+ "topic": "softdesign",
+ "language": "es",
+ "note": "Spanish name and summary per concept, for Listen's Español option. src fingerprints the English it was translated from.",
+ "concepts": [
+  {
+   "en": "Design is the cost of the next change",
+   "src": "6527ce86b18e",
+   "n": "El diseño es el costo del próximo cambio",
+   "s": "Un buen diseño mantiene el próximo cambio pequeño, visible y seguro, y esos son tres trabajos distintos."
+  },
+  {
+   "en": "Deep modules with one-way walls",
+   "src": "1192de478b3e",
+   "n": "Módulos profundos con muros de un solo sentido",
+   "s": "Esconde mucho detrás de un frente pequeño y deja que las dependencias crucen ese frente en una sola dirección."
+  },
+  {
+   "en": "One decision, one home",
+   "src": "337f760599c4",
+   "n": "Una decisión, un solo hogar",
+   "s": "Un dato del que depende el sistema debe escribirse una vez y consultarse en todo lo demás, o se cambiará en casi todos los lugares."
+  },
+  {
+   "en": "Pay as you go",
+   "src": "a72641907e15",
+   "n": "Paga sobre la marcha",
+   "s": "Dedica una parte constante de cada cambio al diseño y empieza la gran reestructuración solo cuando el producto haya dejado de cambiar de forma."
+  },
+  {
+   "en": "Golden tests",
+   "src": "489d709cdd49",
+   "n": "Pruebas doradas",
+   "s": "Registra lo que el sistema hace hoy y compara cada cambio contra eso, para que una reescritura se pueda demostrar y no solo discutir."
+  },
+  {
+   "en": "Seams",
+   "src": "87b8f791d984",
+   "n": "Costuras",
+   "s": "Entrégale a cada pieza de código su reloj, su azar y sus datos desde afuera, y podrás probarla, repetirla y moverla."
+  },
+  {
+   "en": "Build beside, then switch",
+   "src": "e9d09fbd8abb",
+   "n": "Construye al lado y luego cambia",
+   "s": "Pon lo nuevo junto a lo viejo, haz funcionar ambos hasta que coincidan y luego cambia, para que cada paso se pueda deshacer."
+  },
+  {
+   "en": "The blast radius map",
+   "src": "48d3bac3cd83",
+   "n": "El mapa del radio de impacto",
+   "s": "Antes de un cambio grande, busca lo que toca en una lista hecha a partir del código, y nunca lo estimes de memoria."
+  },
+  {
+   "en": "Fitness functions",
+   "src": "433dc1da724f",
+   "n": "Funciones de aptitud",
+   "s": "Convierte cada regla de diseño que te importe en una verificación automática, porque una regla que nadie verifica es solo un deseo."
+  },
+  {
+   "en": "Determinism",
+   "src": "1436dc1a5abc",
+   "n": "Determinismo",
+   "s": "Mismo inicio, mismas entradas, mismo resultado: con eso los errores se pueden repetir, las reescrituras se pueden demostrar y los resultados se pueden compartir."
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "id": "book_data",
+ "title": "Designing Data-Intensive Applications",
+ "updated": "2026-12-30",
+ "refreshDays": 365,
+ "note": "How data systems really work, and what each choice costs. Built from published notes, chapter previews and long-stable database knowledge, not the book's text. The second edition, with Chris Riccomini, came out in early 2026. Refresh yearly.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "store",
+   "label": "Storing data"
+  },
+  {
+   "key": "spread",
+   "label": "Spreading it out"
+  },
+  {
+   "key": "trust",
+   "label": "Trusting it"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "Reliable, scalable, maintainable",
+   "g": "map",
+   "s": "Every data system trades reliability, scale and ease of change against each other, so ask what a choice costs before asking which tool is best.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Reliable</b>: keeps working when parts fail.</li><li><b>Scalable</b>: has a plan for more load.</li><li><b>Maintainable</b>: people can run and change it.</li></ul><p>One split runs through everything: the <b>system of record</b> holds the truth, and <b>derived data</b> (indexes, caches, warehouses) can be rebuilt from it.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> \"Is it scalable?\" has no answer until you say which load, growing how.</div><div class=\"trap\"><b>Trap:</b> Two systems that both think they hold the truth.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>The orders database is the record. The warehouse, the search index and the dashboard cache are derived, so a bad load means a rebuild, as long as the source still holds the history.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Your warehouse is corrupted but the source database is fine. Why is that recoverable?",
+     "a": "The warehouse is derived data: rebuild it from the system of record."
+    },
+    {
+     "q": "What makes \"is it scalable?\" a bad question?",
+     "a": "It names no load; ask what happens when a specific load grows."
+    }
+   ]
+  },
+  {
+   "n": "Percentiles, not averages",
+   "g": "map",
+   "s": "Describe speed with percentiles, because an average hides the slow requests that real people feel.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p><b>p50</b> is the middle request; <b>p99</b> is the one in a hundred that is slowest. Heavy customers often sit in the tail, because they have the most data.</p><p><b>Tail amplification</b>: a page that needs 50 calls is as slow as its slowest one.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Averaging percentiles across servers. The result means nothing; combine the raw counts.</div><div class=\"trap\"><b>Trap:</b> Tuning p50 while p99 drives people away.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>If each call has a 1% chance of being slow, a page making 100 calls is slow about 63% of the time.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "One call in 100 is slow, and a page makes 100 calls. How often is the page slow?",
+     "a": "About 63% of the time (1 − 0.99^100)."
+    },
+    {
+     "q": "Can you average two servers' p99 values?",
+     "a": "No: combine the underlying distributions."
+    }
+   ]
+  },
+  {
+   "n": "Pick the model by its relationships",
+   "g": "store",
+   "s": "Documents suit self-contained trees, tables suit many-to-many facts, and graphs suit data where the connections are the point.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Document</b>: load one whole thing at once. Weak at joins.</li><li><b>Relational</b>: any question later, enforced shape.</li><li><b>Graph</b>: paths of unknown length.</li></ul><p>\"Schemaless\" means <b>schema on read</b>: the shape still exists, in every program that reads it.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Choosing documents, then copying the same customer into every order.</div><div class=\"trap\"><b>Trap:</b> Believing no schema means no migration. Readers now handle every old shape.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A résumé fits a document. The moment you ask which people share an employer, employers want to be rows of their own.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What does schema on read mean?",
+     "a": "The reading code interprets the structure; the database doesn't enforce it."
+    },
+    {
+     "q": "What question pushes you toward a graph?",
+     "a": "One that follows connections of unknown depth."
+    }
+   ]
+  },
+  {
+   "n": "Storage engines",
+   "g": "store",
+   "s": "Every index speeds up reads and slows down writes, and the engine underneath decides how that trade is struck.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>B-tree</b>: updates pages in place; steady reads. Most relational databases.</li><li><b>Log-structured (LSM)</b>: appends, then merges in the background; fast writes.</li><li><b>Column store</b>: keeps each column together, so a scan reads only what it needs and compresses well.</li></ul><p>Row stores serve many small lookups. Column stores serve few large scans.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Running analytics on the database that takes the orders.</div><div class=\"trap\"><b>Trap:</b> Adding an index for every slow query, then wondering why writes crawl.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Summing one column of a table with 100 equally wide columns reads about 1% of the data in a column store, and all of it in a row store.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Why are column stores fast for analytics?",
+     "a": "They read only the columns needed, and similar values compress well."
+    },
+    {
+     "q": "Which engine favors heavy writes, B-tree or LSM?",
+     "a": "LSM: it appends, and merges later."
+    }
+   ]
+  },
+  {
+   "n": "Change formats without breaking readers",
+   "g": "store",
+   "s": "Old and new code always run side by side, so every format change must work in both directions.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Backward compatible</b>: new code reads old data.</li><li><b>Forward compatible</b>: old code reads new data, by ignoring what it doesn't know.</li></ul><p>Safe moves: add a field with a default, stop using an optional one. Data outlives code: rows written years ago are still there.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Renaming a field in place. To an old reader, that is a deletion plus a stranger.</div><div class=\"trap\"><b>Trap:</b> Old code reading a new record, then saving it back without the field it didn't understand.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A phone app from last year opens a save made by this year's version. If it ignores unknown fields and keeps them on save, both survive.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "New code reads old data. Which compatibility is that?",
+     "a": "Backward."
+    },
+    {
+     "q": "How can an old program destroy new data without an error?",
+     "a": "It reads the record, drops the unknown field, and writes it back."
+    }
+   ]
+  },
+  {
+   "n": "Replication and lag",
+   "g": "spread",
+   "s": "Copies keep you running and close to users, and the price is that copies disagree for a while.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Single leader</b>: writes go to one place, copies follow. Simple; the usual choice.</li><li><b>Multi-leader</b>: several places accept writes, so conflicts need rules.</li><li><b>Leaderless</b>: write to several, read from several, and make the two sets overlap (w + r > n).</li></ul><p>Name the guarantee you need: seeing your own writes, and never watching time go backward.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Reading a copy right after writing the leader. The user's own change seems to vanish.</div><div class=\"trap\"><b>Trap:</b> Failing over to a copy that was behind. The missing writes are gone.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Someone saves a profile, the page reloads from a copy two seconds behind, and shows the old name. Send people's own data to the leader for a minute after they edit.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A user edits, reloads and sees old data. Which guarantee is missing?",
+     "a": "Read-your-writes."
+    },
+    {
+     "q": "With 5 copies and writes to 3, how many must you read to overlap?",
+     "a": "3, since w + r must exceed n."
+    }
+   ]
+  },
+  {
+   "n": "Sharding and hot spots",
+   "g": "spread",
+   "s": "Split data by a key that spreads the load and matches how you ask for it, because you can rarely have both for every question.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>By range</b>: keeps neighbors together, good for scans, prone to hot spots.</li><li><b>By hash</b>: spreads evenly, loses order.</li></ul><p>Any question that doesn't include the shard key has to ask every shard. Shard only when one machine truly isn't enough.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Sharding by date. Every write today lands on one shard.</div><div class=\"trap\"><b>Trap:</b> Hash modulo the number of machines. Adding one moves nearly everything.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Sharded by customer, one customer's history is a single lookup, while total sales by product asks every shard.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Why is sharding by timestamp risky for writes?",
+     "a": "All current writes hit the newest shard."
+    },
+    {
+     "q": "What happens to a query without the shard key?",
+     "a": "It goes to every shard and waits for the slowest."
+    }
+   ]
+  },
+  {
+   "n": "Isolation and its gaps",
+   "g": "trust",
+   "s": "Isolation levels are lists of the mistakes a database still allows, so know which ones your level lets through.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Read committed</b>: never see uncommitted data, though two reads in a row may still disagree.</li><li><b>Snapshot</b>: the whole transaction sees one moment in time.</li><li><b>Serializable</b>: the result matches some one-at-a-time order.</li></ul><p><b>Write skew</b> passes under snapshot: two people read the same facts, each changes a different row, and together they break a rule.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Assuming the default is serializable. It usually isn't, and vendors use the names differently.</div><div class=\"trap\"><b>Trap:</b> Read, compute, write in application code. Two at once and one update is lost.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Two doctors on call each check that someone else is on, then both sign off. Each step was valid, and now nobody is on call.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Two transactions read the same data and update different rows, breaking a rule. Name it.",
+     "a": "Write skew."
+    },
+    {
+     "q": "Which isolation level stops write skew?",
+     "a": "Serializable; snapshot isolation doesn't."
+    }
+   ]
+  },
+  {
+   "n": "Assume doubt",
+   "g": "trust",
+   "s": "Across a network you can't tell slow from dead, and clocks disagree, so design for not knowing.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>No reply could mean lost, slow, crashed, or done with the answer lost. So make retries safe to repeat.</p><p><b>Fencing token</b>: a number that rises each time a lock is granted; storage refuses older ones.</p><p>When everyone must agree (one leader, one winner), use a consensus system. It costs speed, so ask for it rarely.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Ordering events by wall-clock time from different machines. The later write can carry the earlier stamp.</div><div class=\"trap\"><b>Trap:</b> A paused process waking up and still believing it holds the lock.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A payment call times out. Without a request ID, retrying may charge twice. With one, the server recognizes the repeat.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A request timed out. Did it happen?",
+     "a": "You can't know; make it safe to retry."
+    },
+    {
+     "q": "What does a fencing token prevent?",
+     "a": "A client with an expired lock overwriting newer work."
+    }
+   ]
+  },
+  {
+   "n": "Logs and derived data",
+   "g": "trust",
+   "s": "Write each change once to an ordered log, and let every other system rebuild itself from it.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Saving to a database and a search index separately (<b>dual writes</b>) will drift: one fails, or two updates arrive in different orders. With one log, each follower reads the same changes in the same order.</p><p><b>Batch</b> recomputes from fixed input. <b>Streaming</b> does it as changes arrive. Both keep the input untouched, so a bug means running it again.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Fixing derived data by hand. The next rebuild erases the fix.</div><div class=\"trap\"><b>Trap:</b> Rebuilding with today's code from inputs you didn't keep.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Change data capture turns the database's own log into a feed. The warehouse, cache and search index all follow it, and a new one can start from the beginning.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What is wrong with writing to the database and the search index separately?",
+     "a": "Dual writes: a failure or a different order leaves them disagreeing for good."
+    },
+    {
+     "q": "Why keep a job's input unchanged?",
+     "a": "So a bug can be fixed by running it again."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Martin Kleppmann: second edition announcement (March 2026)",
+   "url": "https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html"
+  },
+  {
+   "title": "O'Reilly: chapter 1, Trade-offs in data systems architecture (preview)",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch01.html"
+  },
+  {
+   "title": "O'Reilly: chapter 5, Encoding and evolution (preview)",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch05.html"
+  },
+  {
+   "title": "O'Reilly: chapter 8, Transactions (preview)",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch08.html"
+  },
+  {
+   "title": "O'Reilly: chapter 11, Batch processing (preview)",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch11.html"
+  },
+  {
+   "title": "O'Reilly: chapter 12, Stream processing (preview)",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/ch12.html"
+  },
+  {
+   "title": "Dan Lebrero: book notes (first edition)",
+   "url": "https://dev.to/danlebrero/book-notes-designing-data-intensive-applications-2bp2"
+  },
+  {
+   "title": "Juan Ignacio Sánchez Lara: chapter summary (first edition)",
+   "url": "https://juanignaciosl.github.io/learning/2018/07/09/designing_data_intensive_applications.html"
+  },
+  {
+   "title": "SerCeMan: outline (first edition)",
+   "url": "https://gist.github.com/SerCeMan/e0c1232ab5d9219bb86d5571b7ef53e8"
+  }
+ ]
+}

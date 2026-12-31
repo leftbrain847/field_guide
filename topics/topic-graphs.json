@@ -1,0 +1,347 @@
+{
+ "id": "graphs",
+ "title": "Knowledge graphs",
+ "updated": "2026-12-30",
+ "refreshDays": 365,
+ "note": "Storing facts as connected statements, the way Wikidata does, and when that beats tables. Examples come from Wikidata, a football game and a shared library of 3D models. The model is stable; refresh yearly.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "model",
+   "label": "The model"
+  },
+  {
+   "key": "trust",
+   "label": "Keeping it true"
+  },
+  {
+   "key": "use",
+   "label": "Using it"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "Things and statements",
+   "g": "map",
+   "s": "A knowledge graph stores things with permanent IDs and statements that connect them, so new kinds of facts need no new tables.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>A statement is three parts: <b>thing, property, value</b>. <i>Midway, part of, World War II.</i> The value can be another thing, and that is what makes it a graph.</p><p>Three ideas carry the topic: facts can have facts of their own, classes let the graph draw conclusions, and an ID is separate from a name.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Expecting the freedom to be free. The shape moves from the database into rules you must keep.</div><div class=\"trap\"><b>Trap:</b> Reaching for a graph when the questions are totals over rows. Tables win there.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A folder tree gives a 3D body one home, under football, and a spy game then has to borrow from football. As a thing with statements, the body is <i>used by</i> both, and the folder is one more fact.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What are the three parts of a statement?",
+     "a": "A thing, a property and a value."
+    },
+    {
+     "q": "What does a graph let you add without changing a schema?",
+     "a": "A new kind of fact or connection."
+    }
+   ]
+  },
+  {
+   "n": "Facts about facts",
+   "g": "model",
+   "s": "Let each statement carry when it was true, who says so and how it ranks, and history and disagreement can live side by side.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Qualifiers</b> narrow it: from 2019 to 2022, as captain.</li><li><b>References</b> say where it came from.</li><li><b>Rank</b>: preferred, normal or deprecated. Ordinary queries return the best rank only.</li></ul><p>Compare a type 2 dimension: it versions the whole row and holds one truth at a time. Here every fact has its own history, and two sources may disagree.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Deleting a wrong value. Mark it deprecated with the reason, or someone will add it again.</div><div class=\"trap\"><b>Trap:</b> Qualifiers on everything. Add one when a question needs it.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Berlin has several statements for country, one per era, each with dates. Germany is preferred, so a plain query returns only Germany.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "How do you keep an old value without it showing up in ordinary queries?",
+     "a": "Give the current value preferred rank."
+    },
+    {
+     "q": "What can statement-level history do that a type 2 row can't?",
+     "a": "Version one fact alone, and hold two sources that disagree."
+    }
+   ]
+  },
+  {
+   "n": "Identity apart from names",
+   "g": "model",
+   "s": "Give each thing an ID that never changes and means nothing, and treat its name, place and spelling as facts that can.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>In Wikidata, Q42 is Douglas Adams in every language. Rename him, translate him, fix a typo: nothing pointing at Q42 breaks.</p><p>IDs also join graphs. Store the other system's ID as a fact, and you can cross over without matching names.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Meaning inside the ID, like a team code or a folder path. The day it changes, so must every link.</div><div class=\"trap\"><b>Trap:</b> Two IDs for one thing. Merge them and leave the old one pointing to the new.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Players, 3D models and book ideas get IDs before launch, while nothing is saved on anyone's phone. Afterward, each ID change is a migration.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Why shouldn't an ID contain a category code?",
+     "a": "The category can change, and an ID must not."
+    },
+    {
+     "q": "Two records turn out to be one person. What happens to the spare ID?",
+     "a": "It redirects to the one you kept."
+    }
+   ]
+  },
+  {
+   "n": "Classes that reason",
+   "g": "model",
+   "s": "State what kind of thing something is and how kinds nest, and questions about the broad kind find everything beneath it.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Two links do the work. <b>Instance of</b>: this fedora is a fedora. <b>Subclass of</b>: fedoras are hats, hats are headwear. Ask for headwear and the fedora comes back, though nobody tagged it that way.</p><p>In Wikidata's query language that is <code>wdt:P31/wdt:P279*</code>: one instance step, then any number of subclass steps.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Mixing the two up. Everest is an instance of mountain; stratovolcano is a subclass of volcano.</div><div class=\"trap\"><b>Trap:</b> A careless link high in the tree. Everything below inherits it.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Start a 1920s game and ask for all clothing from that era. You get caps, tunics and boots, including the ones filed under a kit you forgot.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Is \"sergeant's tunic, item 14\" an instance or a subclass of tunic?",
+     "a": "An instance: it is one particular thing."
+    },
+    {
+     "q": "What does the * add in P31/P279*?",
+     "a": "It follows any number of subclass steps, including none."
+    }
+   ]
+  },
+  {
+   "n": "Missing isn't false",
+   "g": "trust",
+   "s": "In an open graph a missing fact only means nobody has said, so mark the parts where you promise to be complete.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Open world</b>: absent means unknown. Right for anything you collect from outside.</li><li><b>Closed world</b>: absent means no. Right for data you own in full.</li></ul><p>Wikidata adds two honest answers: <b>no value</b> (there isn't one) and <b>unknown value</b> (there is, and we don't know it).</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Counting what is there and calling it a total. The gaps are in the answer, unmarked.</div><div class=\"trap\"><b>Trap:</b> Filling a gap with a zero. Zero is a claim.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Battles won by a country is a count of battles with that winner. Battles with no winner recorded silently drop out, and a true stalemate looks the same unless it says <i>no value</i>.</p>",
+     "c": []
+    },
+    {
+     "t": "Ask",
+     "b": "<p>For which kinds of thing do we promise every fact is filled in?</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A player has no injury recorded. Healthy?",
+     "a": "Only if you have promised that injuries are always recorded; otherwise unknown."
+    },
+    {
+     "q": "How do no value and unknown value differ?",
+     "a": "No value: there isn't one. Unknown value: there is one, and we don't know it."
+    }
+   ]
+  },
+  {
+   "n": "Shapes and a short property list",
+   "g": "trust",
+   "s": "Freedom needs two rules: a small approved list of properties, and a shape for each class that says what must be there.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>A <b>shape</b> reads: every battle has a date, a place and a winner or <i>no value</i>. A checker lists whatever breaks it. SHACL and ShEx are the two main languages for this.</p><p>When you add a property, check everything in that class at once, subclasses included.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> <i>author</i> beside <i>written by</i>. Every question now finds half the answers.</div><div class=\"trap\"><b>Trap:</b> Enforcing shapes on data you don't own. Report those, and enforce your own.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Adding <i>licence</i> to 3D models: the rule runs over every model, fills what it can, and lists the rest. An agent that follows rules makes this cheap, and it still needs the list.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Two properties mean the same thing. What does it cost?",
+     "a": "Queries on either one miss part of the data."
+    },
+    {
+     "q": "What does a shape do?",
+     "a": "States what each thing of a class must have, so gaps can be listed."
+    }
+   ]
+  },
+  {
+   "n": "Graph or tables",
+   "g": "use",
+   "s": "Use a graph when connections are the question and kinds keep changing, and tables when the shape is steady and the question is a sum.",
+   "books": [
+    "book_graphs"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Graph</b>: who relates to what, through how many steps; many kinds, few of each.</li><li><b>Tables</b>: large volumes of the same kind of row.</li><li><b>Both</b>: the graph says what a thing is, and points to the tables holding its numbers.</li></ul><p>Two graph families: <b>triples</b> (RDF, queried with SPARQL), built for sharing between organizations, and <b>property graphs</b> (Neo4j), where links hold their own fields.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Pushing game-by-game stats into a graph. Each number becomes several statements.</div><div class=\"trap\"><b>Trap:</b> Recursive joins five levels deep. The tables are telling you it's a graph.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A player's team, college and nicknames suit a graph. His passing yards belong in a stats table, reached by his ID.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "\"Which games break if this model changes?\" Graph or tables?",
+     "a": "Graph: it follows connections of unknown depth."
+    },
+    {
+     "q": "Where do a player's weekly stats go?",
+     "a": "In a table, linked by the player's ID."
+    }
+   ]
+  },
+  {
+   "n": "Compile the graph, pin the version",
+   "g": "use",
+   "s": "Keep the graph as the source of truth, build plain files or tables from it, and let each user choose when to take the new build.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>The program never asks the graph while it runs. A build step turns the graph into what each program already loads, so a broken graph can't break a running game.</p><p>Each program <b>pins</b> a build number. Change something once upstream, and each one moves up when it has been tested. Going back means pinning the old number.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Editing a built file by hand. The next build wipes it.</div><div class=\"trap\"><b>Trap:</b> Pins that never move. Every copy drifts, and catching up becomes its own project.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Two games carry the same 300 shared 3D files, and 105 have become different versions. Pins with build numbers make that a list you can read.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Why not let programs query the graph live?",
+     "a": "Speed, and because a graph problem would then become an outage."
+    },
+    {
+     "q": "What does a pin give you?",
+     "a": "Each user upgrades when ready and can roll back by number."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Knowledge Graphs (Hogan et al., 2021), free online book",
+   "url": "https://kgbook.org/"
+  },
+  {
+   "title": "Wikidata: Glossary (claims, ranks, no value, unknown value)",
+   "url": "https://www.wikidata.org/wiki/Wikidata:Glossary"
+  },
+  {
+   "title": "Wikidata: Help, Qualifiers",
+   "url": "https://www.wikidata.org/wiki/Help:Qualifiers"
+  },
+  {
+   "title": "Wikibase data model primer",
+   "url": "https://www.mediawiki.org/wiki/Wikibase/DataModel/Primer"
+  },
+  {
+   "title": "Wikibooks: SPARQL, Wikidata qualifiers, references and ranks (Berlin example)",
+   "url": "https://en.wikibooks.org/wiki/SPARQL/WIKIDATA_Qualifiers,_References_and_Ranks"
+  },
+  {
+   "title": "Wikibooks: SPARQL property paths",
+   "url": "https://en.wikibooks.org/wiki/SPARQL/Property_paths"
+  },
+  {
+   "title": "Wikidata: subclass of (P279)",
+   "url": "https://www.wikidata.org/wiki/Property:P279"
+  },
+  {
+   "title": "Class Order Disorder in Wikidata (2024)",
+   "url": "https://arxiv.org/html/2411.15550v1"
+  },
+  {
+   "title": "Formalizing and validating Wikidata's property constraints using SHACL and SPARQL",
+   "url": "https://content.iospress.com/articles/semantic-web/sw243611"
+  }
+ ]
+}

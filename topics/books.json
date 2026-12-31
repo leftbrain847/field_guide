@@ -1,6 +1,11 @@
 {
   "_doc": "The books behind the guide, in the order the Books view lists them. A concept names its books in \"books\": [ids]. A book is listed when at least one whole concept comes from it; a source that only supplies a stat or a quote stays in the topic's sources. A book with its own file (topics/topic-<id>.json) also has its own write-up; the rest are gathered from the topics.",
   "books": [
+    { "id": "book_design", "title": "A Philosophy of Software Design", "author": "John Ousterhout", "about": "Keeping software easy to change by keeping complexity down." },
+    { "id": "book_legacy", "title": "Working Effectively with Legacy Code", "author": "Michael Feathers", "about": "Changing code you are afraid to touch, safely." },
+    { "id": "book_data", "title": "Designing Data-Intensive Applications", "author": "Martin Kleppmann and Chris Riccomini", "about": "How data systems really work, and what each choice costs." },
+    { "id": "book_evolve", "title": "Building Evolutionary Architectures", "author": "Neal Ford, Rebecca Parsons, Patrick Kua and Pramod Sadalage", "about": "Guarding a design with automatic checks while it keeps changing." },
+    { "id": "book_graphs", "title": "Knowledge Graphs", "author": "Aidan Hogan and others", "about": "Data as connected facts: models, identity, context, classes and shapes. Free at kgbook.org." },
     { "id": "book_strategy", "title": "Good Strategy Bad Strategy", "author": "Richard Rumelt", "about": "What a real strategy contains, and how to tell it from a list of goals." },
     { "id": "book_output", "title": "High Output Management", "author": "Andrew S. Grove", "about": "Managing for output: leverage, indicators and matching your style to a person's experience with the task." },
     { "id": "book_executive", "title": "The Effective Executive", "author": "Peter F. Drucker", "about": "Managing yourself: time, contribution, strengths and a few good decisions." },

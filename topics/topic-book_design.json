@@ -1,0 +1,309 @@
+{
+ "id": "book_design",
+ "title": "A Philosophy of Software Design",
+ "updated": "2026-12-30",
+ "refreshDays": 365,
+ "note": "How to keep software easy to change by keeping complexity down. Built from published notes, the author's Stanford course pages and talks, not the book's text. The ideas are durable; refresh yearly.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "modules",
+   "label": "Modules"
+  },
+  {
+   "key": "habits",
+   "label": "Habits"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "The fight against complexity",
+   "g": "map",
+   "s": "Complexity is anything that makes software hard to understand or change, and design is the work of keeping it down.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Three symptoms</b>: one change needs edits in many places; you must hold too much in your head; you can't tell what you would need to know.</li><li><b>Two causes</b>: dependencies, and important information that isn't obvious.</li><li><b>Two responses</b>: remove it by making code simpler, or hide it inside a module so few people meet it.</li></ul><p>It weighs most where people spend the most time, so ugly code nobody touches costs little.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Waiting for one big mess. Complexity arrives as hundreds of small, reasonable choices, which is why Ousterhout argues for zero tolerance.</div><div class=\"trap\"><b>Trap:</b> Judging code by whether its author finds it simple. Readers decide.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Changing a report's fiscal calendar means editing 14 queries, and nobody is sure there isn't a fifteenth. That is the first and third symptom at once.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Which symptom is worst, and why?",
+     "a": "Unknown unknowns: nothing tells you what you missed until it breaks."
+    },
+    {
+     "q": "A gnarly script runs once a year and nobody edits it. How much does its complexity matter?",
+     "a": "Little: complexity counts in proportion to the time people spend on it."
+    }
+   ]
+  },
+  {
+   "n": "Deep modules",
+   "g": "modules",
+   "s": "The best modules hide a lot of work behind a small, simple interface.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>A module costs its interface and pays back its function. <b>Deep</b>: small interface, much hidden. <b>Shallow</b>: the interface is nearly as complicated as what it does.</p><p>The interface includes what isn't in the signature: order of calls, side effects, limits.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> <b>Classitis</b>: splitting everything into tiny classes. Each is simple, and the system becomes a web of interfaces.</div><div class=\"trap\"><b>Trap:</b> A wrapper that only forwards calls. It adds something to learn and hides nothing.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Unix file access is five basic calls that hide disk layout, caching, permissions and drivers. The book's opposite case is Java file reading, where you stack several objects and must remember to add buffering yourself.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A class has one short method that calls another class's method with the same arguments. Deep or shallow?",
+     "a": "Shallow: it adds an interface and hides nothing."
+    },
+    {
+     "q": "What belongs to an interface besides the signature?",
+     "a": "Everything a caller must know: call order, side effects, limits, errors."
+    }
+   ]
+  },
+  {
+   "n": "Information hiding and leakage",
+   "g": "modules",
+   "s": "Give each design decision one module that knows it, because a decision known in two places must be changed in two places.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Hide</b>: file formats, data layouts, algorithms, retry rules.</li><li><b>Leak</b>: the same knowledge used in several modules, even when no interface shows it.</li><li><b>Usual source</b>: <i>temporal decomposition</i>, splitting code by when steps run (read, change, write). Split by what each part needs to know.</li></ul><p>The fix is often one slightly larger module.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Making a field private and adding a getter for it. The knowledge has still escaped.</div><div class=\"trap\"><b>Trap:</b> Hiding something callers truly need.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>One class reads a file and another writes it, so both know the format. Merge them, or give the format a class of its own.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Reader and writer classes both encode the same file format. What is this called?",
+     "a": "Information leakage: one decision lives in two modules."
+    },
+    {
+     "q": "What does splitting code by the order of steps tend to cause?",
+     "a": "Temporal decomposition, which spreads one piece of knowledge over several steps."
+    }
+   ]
+  },
+  {
+   "n": "General interface, today's features",
+   "g": "modules",
+   "s": "Build only what you need now, behind an interface general enough that the next need doesn't change it.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Somewhat general modules tend to be deeper: fewer, plainer methods cover more cases. Three questions to find the level:</p><ul><li>What is the simplest interface that covers today's needs?</li><li>In how many situations will this method be used?</li><li>Is it easy to use for today's need?</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> One method per button on the screen. The interface then changes with every screen.</div><div class=\"trap\"><b>Trap:</b> So general that callers need loops and glue for the ordinary case.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A text editor's core with <code>insert</code> and <code>delete</code> serves backspace, cut and paste. A core with <code>backspace</code> and <code>deleteSelection</code> carries the screen inside it.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "You're building a text store. backspace() or delete(range)?",
+     "a": "delete(range): it covers backspace and every later kind of deletion."
+    },
+    {
+     "q": "A method will only ever have one caller. What does that suggest?",
+     "a": "It is probably too specialized."
+    }
+   ]
+  },
+  {
+   "n": "Pull complexity down",
+   "g": "modules",
+   "s": "When something is hard, let the module absorb it, because a module has many users and few authors.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>A simple interface matters more than a simple implementation. Work out sensible defaults inside. Each layer should also offer a different idea from the one below it; two neighbors with the same methods means one isn't earning its place.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Exporting a setting because you couldn't decide. Every user now has to.</div><div class=\"trap\"><b>Trap:</b> Passing a value through five functions so the sixth can use it. Put it in a shared context object.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>A client that measures response times and sets its own retry delay beats one that asks every caller for a number they will guess.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "When is a configuration setting a design failure?",
+     "a": "When the module could have worked out a better value than its users can."
+    },
+    {
+     "q": "Two adjacent layers have nearly the same methods. What does that signal?",
+     "a": "The split is wrong: different layers should offer different abstractions."
+    }
+   ]
+  },
+  {
+   "n": "Define errors out of existence",
+   "g": "modules",
+   "s": "Redefine what an operation means so the special case is ordinary behavior and nobody has to handle it.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>In order of preference:</p><ul><li><b>Define it away</b>: deleting something already gone succeeds.</li><li><b>Mask it</b> low down, where it can be fixed.</li><li><b>Aggregate</b>: one handler near the top for many errors.</li><li><b>Crash</b> when nothing sensible can be done.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Hiding an error the caller needs. Lost data must surface.</div><div class=\"trap\"><b>Trap:</b> Throwing because you are unsure what to do. That hands your problem to someone who knows less.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Asking for characters 5 to 50 of a 10-character text can return characters 5 to 10. The caller then needs no bounds checks.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "How would you define away the error in \"delete a row that doesn't exist\"?",
+     "a": "Define delete as making sure the row is absent; then it already succeeded."
+    },
+    {
+     "q": "When must an error stay visible?",
+     "a": "When the caller needs it to act correctly, such as lost data."
+    }
+   ]
+  },
+  {
+   "n": "Strategic programming",
+   "g": "habits",
+   "s": "Working code isn't the goal; aim for a good design that also works, and pay for it a little at a time.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p><b>Tactical</b>: get this feature out; each shortcut is small. <b>Strategic</b>: spend roughly 10 to 20% of your time on design, always. Ousterhout expects that to pay for itself within months.</p><p>When you change code, leave the design as if you had planned for this change from the start.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> The <b>tactical tornado</b>: the fastest person on the team, whose work everyone else cleans up.</div><div class=\"trap\"><b>Trap:</b> A clean-up project later. Later rarely comes, and the bill has grown.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Adding a third payment type, you could add a third <code>if</code>. The strategic move is to give payment types one home, then add the third there.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "How much time does Ousterhout suggest investing in design, and when?",
+     "a": "About 10 to 20%, continuously."
+    },
+    {
+     "q": "What is a tactical tornado?",
+     "a": "A very fast producer whose shortcuts leave others the clean-up."
+    }
+   ]
+  },
+  {
+   "n": "Design it twice, write it down first",
+   "g": "habits",
+   "s": "Sketch at least two very different designs, and write the interface comment before the code, because both expose a bad idea while it is cheap.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Twice</b>: make the second option radically different, then compare on ease of use for callers.</li><li><b>Comments first</b>: say what the module does and what callers must know. A comment that is hard to write means a design that is hard to use.</li><li><b>Names</b>: precise and consistent. If no simple name fits, the thing may be doing two jobs.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Comments that repeat the code. Say what the code can't: why, units, limits.</div><div class=\"trap\"><b>Trap:</b> Treating the second design as a formality you have already decided against.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Two sketches for a schedule: every caller asks for week numbers, or every caller asks a calendar for dates. Writing both comments shows which one leaks football into everything.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "You can't write a short comment for a method. What is that telling you?",
+     "a": "The design is probably wrong: the abstraction isn't clean."
+    },
+    {
+     "q": "What should a comment contain?",
+     "a": "What isn't obvious from the code: why, units, limits, what callers must know."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ousterhout, CS 190: Working isn't good enough (lecture notes)",
+   "url": "https://web.stanford.edu/%7Eouster/cgi-bin/cs190-winter18/lecture.php?topic=working"
+  },
+  {
+   "title": "Ousterhout, CS 190: Managing complexity (lecture notes)",
+   "url": "https://web.stanford.edu/%7Eouster/cgi-bin/cs190-spring15/lecture.php?topic=complexity"
+  },
+  {
+   "title": "Ousterhout: Can great programmers be taught? (slides, 2018)",
+   "url": "https://andrezgz.github.io/slicedom/attachments/Can-Great-Programmers-Be-Taught-2018-08-28.pdf"
+  },
+  {
+   "title": "Dan Lebrero: book notes",
+   "url": "https://dev.to/danlebrero/book-notes-a-philosophy-of-software-design-cna"
+  },
+  {
+   "title": "Will Larson: notes on A Philosophy of Software Design",
+   "url": "https://lethain.com/notes-philosophy-software-design/"
+  },
+  {
+   "title": "Carsten Behrens: summary by chapter",
+   "url": "https://dev.to/carstenbehrens/summary-of-a-philosophy-of-software-design-by-john-ousterhout-c52"
+  },
+  {
+   "title": "Gergely Orosz: my take and review",
+   "url": "https://blog.pragmaticengineer.com/a-philosophy-of-software-design-review/"
+  }
+ ]
+}
