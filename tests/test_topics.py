@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TOPICS = sorted((ROOT / "topics").glob("topic-*.json"))
 BUILD = (ROOT / "build" / "build.py").read_text()
 TEMPLATE = (ROOT / "build" / "template.html").read_text()
+BOOKS = json.loads((ROOT / "topics" / "books.json").read_text())["books"]
+BOOK_IDS = [b["id"] for b in BOOKS]
 
 
 def sections(secs):
@@ -53,7 +55,30 @@ def test_topic_is_wired_in(path):
     tid = json.loads(path.read_text())["id"]
     order = re.search(r"^ORDER = \[(.*)\]$", BUILD, re.M).group(1)
     assert f'"{tid}"' in order, f"{tid} missing from ORDER in build.py"
-    assert f'"{tid}"' in TEMPLATE, f"{tid} missing from CONFIG.categories in template.html"
+    if tid in BOOK_IDS:
+        assert f'"{tid}"' not in TEMPLATE, f"{tid} is a book: the Books view lists it, not CONFIG.categories"
+    else:
+        assert f'"{tid}"' in TEMPLATE, f"{tid} missing from CONFIG.categories in template.html"
+
+
+def test_books():
+    """topics/books.json drives the Books view: every tag points at a listed book, and every listed book has something to show."""
+    assert len(BOOK_IDS) == len(set(BOOK_IDS)), "duplicate book id"
+    for b in BOOKS:
+        assert set(b) == {"id", "title", "author", "about"} and all(v.strip() for v in b.values()), b
+        assert re.fullmatch(r"book_[a-z0-9_]+", b["id"]), f"{b['id']}: book ids start with book_"
+    used = set()
+    for p in TOPICS:
+        t = json.loads(p.read_text())
+        if t["id"].startswith("book_"):
+            assert t["id"] in BOOK_IDS, f"{t['id']}: add it to topics/books.json"
+            used.add(t["id"])
+        for c in t["concepts"]:
+            tags = c.get("books", [])
+            assert len(tags) == len(set(tags)) and set(tags) <= set(BOOK_IDS), f"{t['id']}: {c['n']}: {tags} not all in topics/books.json"
+            assert not (tags and t["id"] in BOOK_IDS), f"{c['n']}: a book's own write-up needs no tag"
+            used |= set(tags)
+    assert set(BOOK_IDS) == used, f"books nothing comes from: {set(BOOK_IDS) - used}"
 
 
 def test_committed_page_is_current():

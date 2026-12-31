@@ -1,0 +1,14 @@
+{
+  "_doc": "The books behind the guide, in the order the Books view lists them. A concept names its books in \"books\": [ids]. A book is listed when at least one whole concept comes from it; a source that only supplies a stat or a quote stays in the topic's sources. A book with its own file (topics/topic-<id>.json) also has its own write-up; the rest are gathered from the topics.",
+  "books": [
+    { "id": "book_strategy", "title": "Good Strategy Bad Strategy", "author": "Richard Rumelt", "about": "What a real strategy contains, and how to tell it from a list of goals." },
+    { "id": "book_output", "title": "High Output Management", "author": "Andrew S. Grove", "about": "Managing for output: leverage, indicators and matching your style to a person's experience with the task." },
+    { "id": "book_executive", "title": "The Effective Executive", "author": "Peter F. Drucker", "about": "Managing yourself: time, contribution, strengths and a few good decisions." },
+    { "id": "book_scaling", "title": "Scaling People", "author": "Claire Hughes Johnson", "about": "Running a growing company on written norms, clear cadence and direct feedback." },
+    { "id": "book_teamplayer", "title": "The Ideal Team Player", "author": "Patrick Lencioni", "about": "Hiring for three traits: humble, hungry and smart about people." },
+    { "id": "book_awesome", "title": "Obviously Awesome", "author": "April Dunford", "about": "Positioning a product against what buyers would do without it." },
+    { "id": "book_traction", "title": "Traction", "author": "Gabriel Weinberg and Justin Mares", "about": "Testing many channels cheaply, then putting the effort into the one that works." },
+    { "id": "book_momtest", "title": "The Mom Test", "author": "Rob Fitzpatrick", "about": "Customer conversations that can prove you wrong." },
+    { "id": "book_chasm", "title": "Crossing the Chasm", "author": "Geoffrey Moore", "about": "Getting from early adopters to the mainstream by winning one narrow segment first." }
+  ]
+}

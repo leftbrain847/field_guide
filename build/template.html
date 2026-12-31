@@ -41,6 +41,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:500;font-size:13px;white-space:nowrap}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lens{align-self:flex-start}
+#bookPick{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;max-width:100%;text-overflow:ellipsis}
+.origin{margin:4px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.origin button{border:0;background:none;padding:4px 0;color:var(--accent);font-size:13px;font-weight:500;text-align:left;text-decoration:underline;text-underline-offset:3px}
 .modes{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:flex-start;background:var(--surface)}
 .modes button{border:0;background:none;padding:6px 16px;font-size:13px;font-weight:600}
 .modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -191,8 +195,13 @@ body.has-lbar{padding-bottom:130px}
   </header>
 
   <div class="bar">
+    <div class="modes lens" role="group" aria-label="Browse by">
+      <button type="button" id="lensTopics" aria-pressed="true">Topics</button>
+      <button type="button" id="lensBooks" aria-pressed="false">Books</button>
+    </div>
     <div class="cats" role="tablist" id="cats" aria-label="Categories"></div>
     <div class="tabs" role="tablist" id="tabs" aria-label="Topics"></div>
+    <select id="bookPick" aria-label="Book" hidden></select>
     <div class="modes" role="group" aria-label="Mode">
       <button type="button" id="modeRead" aria-pressed="true">Read</button>
       <button type="button" id="modeStudy" aria-pressed="false">Study</button>
@@ -290,6 +299,7 @@ body.has-lbar{padding-bottom:130px}
 </div>
 
 <!--TOPICS-->
+<!--BOOKS-->
 
 <!--AUDIO-->
 <!--ES-->
@@ -406,21 +416,44 @@ const TOPICS = CONFIG.categories.flatMap(c => c.topics)
     return ph ? { id, title: ph.title, note: ph.scope, placeholder: true, groups: [], concepts: [] } : null;
   })
   .filter(Boolean);
-const TOPIC_BY_ID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+const SUBJECT_BY_ID = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+// Books view: one page per book in topics/books.json. It holds the book's own write-up, when there is one, then every
+// concept in the topics that names the book. Those keep their home topic (c.ref), so cards, ticks and audio are shared.
+const BOOKS = JSON.parse(document.getElementById("books").textContent);
+const BOOK_TITLE = Object.fromEntries(BOOKS.map(b => [b.id, b.title]));
+const SHELF = BOOKS.map(b => {
+  const el = document.getElementById("topic-" + b.id), own = el ? JSON.parse(el.textContent) : null;
+  const refs = TOPICS.flatMap(t => t.concepts.map((c, ci) => ({ t, c, ci })).filter(o => (o.c.books || []).includes(b.id)));
+  const homes = [...new Set(refs.map(o => o.t))];
+  return {
+    id: b.id, title: b.title, author: b.author, book: true, own: !!own,
+    note: own ? own.note : b.about,
+    updated: own ? own.updated : homes.map(t => t.updated).sort().pop(),
+    refreshDays: own ? own.refreshDays : Math.max(...homes.map(t => t.refreshDays || CONFIG.staleAfterDays)),
+    groups: (own ? own.groups : []).concat(homes.map(t => ({ key: "in_" + t.id, label: (own ? "Also in " : "From ") + t.title }))),
+    concepts: (own ? own.concepts : []).concat(refs.map(o => ({ ...o.c, g: "in_" + o.t.id, ref: { tid: o.t.id, ci: o.ci } }))),
+    sources: own ? own.sources : []
+  };
+}).filter(b => b.concepts.length);
+const TOPIC_BY_ID = { ...SUBJECT_BY_ID, ...Object.fromEntries(SHELF.map(b => [b.id, b])) };
+const STORED = TOPICS.concat(SHELF.filter(b => b.own));   // everything with cards of its own to remember
 
 function hash(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
 
 // Build the card list for each topic
 const CARDS = {};
-TOPICS.forEach(t => {
+TOPICS.concat(SHELF).forEach(t => {   // topics first: a book reuses their cards, so an answer counts in both places
   const list = [];
   t.concepts.forEach((c, ci) => {
+    if (c.ref) return;
     if (CONFIG.autoCardFromSummary) list.push({ q: "In one sentence: " + c.n + "?", a: c.s, ci, auto: true });
     (c.cards || []).forEach(k => list.push({ q: k.q, a: k.a, ci }));
   });
   list.forEach(k => { k.topic = t.id; k.id = hash(t.concepts[k.ci].n + "|" + k.q); });
-  CARDS[t.id] = list;
+  CARDS[t.id] = list.concat(t.concepts.filter(c => c.ref).flatMap(c => CARDS[c.ref.tid].filter(k => k.topic === c.ref.tid && k.ci === c.ref.ci)));
 });
+const cardsFor = (t, i) => { const h = t.concepts[i].ref || { tid: t.id, ci: i }; return CARDS[h.tid].filter(k => k.topic === h.tid && k.ci === h.ci); };
 
 // ================= STATE =================
 const ui = { topic: TOPICS[0].id, mode: CONFIG.defaultMode, scope: "topic" };
@@ -441,6 +474,20 @@ function renderSub(sec){
   d.appendChild(body);
   return d;
 }
+// The line that links the two views: a topic's concept names its books, a book's concept names its topic.
+function originLine(c){
+  const links = c.ref ? [[TOPIC_BY_ID[c.ref.tid].title, () => openConcept(c.ref.tid, c.ref.ci)]]
+    : (c.books || []).filter(id => TOPIC_BY_ID[id]).map(id => [BOOK_TITLE[id], () => { setTopic(id); window.scrollTo(0, 0); }]);
+  if (!links.length) return null;
+  const p = document.createElement("p"); p.className = "origin"; p.append(c.ref ? "Topic:" : links.length > 1 ? "Books:" : "Book:");
+  links.forEach(([label, go]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", go); p.appendChild(b); });
+  return p;
+}
+function openConcept(tid, i){
+  if (ui.topic !== tid) setTopic(tid);
+  const d = document.getElementById("c-" + tid + "-" + i);
+  if (d) { d.open = true; d.scrollIntoView({ block: "start" }); d.classList.add("flash"); setTimeout(() => d.classList.remove("flash"), 1600); }
+}
 function renderRead(){
   const t = TOPIC_BY_ID[ui.topic];
   listEl.innerHTML = "";
@@ -460,7 +507,8 @@ function renderRead(){
       n++;
       const d = document.createElement("details"); d.className = "concept"; d.id = "c-" + t.id + "-" + i;
       d.dataset.text = (c.n + " " + c.s + " " + JSON.stringify(c.x)).toLowerCase().replace(/<[^>]+>/g, " ");
-      const cardsN = CARDS[t.id].filter(k => k.ci === i).length;
+      const cardsN = cardsFor(t, i).length;
+      d.dataset.home = c.ref ? c.ref.tid : t.id;
       d.innerHTML = '<summary><span class="num"></span><span class="cname"></span><span class="cardcount"></span>' + CHEV + "</summary>";
       d.querySelector(".num").textContent = CONFIG.showNumbers ? String(i + 1).padStart(2, "0") : "";
       d.querySelector(".cname").textContent = c.n;
@@ -468,6 +516,7 @@ function renderRead(){
       const inner = document.createElement("div"); inner.className = "inner";
       const p = document.createElement("p"); p.className = "tldr"; p.textContent = c.s; inner.appendChild(p);
       c.x.forEach(s => inner.appendChild(renderSub(s)));
+      const from = originLine(c); if (from) inner.appendChild(from);
       d.appendChild(inner);
       sec.appendChild(d);
     });
@@ -516,21 +565,34 @@ function renderNote(){
   const chip = el.querySelector(".chip");
   chip.textContent = stale ? age + " days old · refresh recommended" : "Current";
   chip.classList.toggle("stale", stale);
-  el.querySelector("p").textContent = t.note;
+  el.querySelector("p").textContent = (t.book ? "By " + t.author + ". " : "") + t.note;
 }
 const tabsEl = document.getElementById("tabs"), catsEl = document.getElementById("cats");
-const CATS = CONFIG.categories.map(c => ({ ...c, topics: c.topics.filter(id => TOPIC_BY_ID[id]) })).filter(c => c.topics.length);
+const SUBJECT_CATS = CONFIG.categories.map(c => ({ ...c, topics: c.topics.filter(id => SUBJECT_BY_ID[id]) })).filter(c => c.topics.length);
+const BOOK_CAT = { key: "books", label: "Books", topics: SHELF.map(b => b.id) };   // the Books view, as one more category
+const CATS = SUBJECT_CATS.concat(BOOK_CAT);
 const CAT_OF = Object.fromEntries(CATS.flatMap(c => c.topics.map(id => [id, c.key])));
-CATS.forEach(c => {
+SUBJECT_CATS.forEach(c => {
   const b = document.createElement("button"); b.type = "button"; b.className = "cat"; b.role = "tab";
   b.textContent = c.label; b.dataset.key = c.key; b.addEventListener("click", () => setCategory(c.key)); catsEl.appendChild(b);
 });
+const bookPick = document.getElementById("bookPick");
+SHELF.forEach(b => { const o = document.createElement("option"); o.value = b.id; o.textContent = b.title + " · " + b.author; bookPick.appendChild(o); });
+bookPick.addEventListener("change", () => setTopic(bookPick.value));
+const lastIn = {};   // where each view was left, so the switch goes back there
+document.getElementById("lensTopics").addEventListener("click", () => { if (ui.category === BOOK_CAT.key) { setTopic(lastIn.topics || SUBJECT_CATS[0].topics[0]); leaveNext(); } });
+document.getElementById("lensBooks").addEventListener("click", () => { if (ui.category !== BOOK_CAT.key) { setTopic(lastIn.books || BOOK_CAT.topics[0]); leaveNext(); } });
+function leaveNext(){ if (ui.mode === "next") setMode("read"); }   // Next ranks everything at once, so switching views there would look like nothing happened
 function setCategory(key, topicId){
   ui.category = key;
+  const inBooks = key === BOOK_CAT.key;
+  document.getElementById("lensTopics").setAttribute("aria-pressed", String(!inBooks));
+  document.getElementById("lensBooks").setAttribute("aria-pressed", String(inBooks));
+  catsEl.hidden = tabsEl.hidden = inBooks; bookPick.hidden = !inBooks;
   catsEl.querySelectorAll(".cat").forEach(b => { const on = b.dataset.key === key; b.setAttribute("aria-selected", String(on)); });
   const cat = CATS.find(c => c.key === key);
   tabsEl.innerHTML = "";
-  cat.topics.forEach(id => {
+  if (!inBooks) cat.topics.forEach(id => {
     const b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.role = "tab";
     b.textContent = TOPIC_BY_ID[id].title; b.dataset.id = id; if (TOPIC_BY_ID[id].placeholder) b.classList.add("planned"); b.addEventListener("click", () => setTopic(id)); tabsEl.appendChild(b);
   });
@@ -539,6 +601,12 @@ function setCategory(key, topicId){
 function setTopic(id){
   if (CAT_OF[id] !== ui.category) { setCategory(CAT_OF[id], id); return; }
   ui.topic = id;
+  const inBooks = !!TOPIC_BY_ID[id].book;
+  lastIn[inBooks ? "books" : "topics"] = id; if (inBooks) bookPick.value = id;
+  document.getElementById("q").placeholder = inBooks ? "Filter this book" : "Filter this topic";
+  document.querySelector('#scope option[value="topic"]').textContent = inBooks ? "This book" : "This topic";
+  document.querySelector('#scope option[value="category"]').textContent = inBooks ? "All books" : "This category";
+  document.querySelector('#scope option[value="all"]').textContent = "Everything";
   tabsEl.querySelectorAll(".tab").forEach(b => { const on = b.dataset.id === id; b.setAttribute("aria-selected", String(on)); });
   try { if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id); } catch (e) {}
   renderNote(); renderRead();
@@ -600,24 +668,26 @@ function fmtIvl(ms){
   return (d / 365).toFixed(1) + "y";
 }
 function deckTopics(){
-  if (ui.scope === "all") return TOPICS.map(t => t.id);
+  if (ui.scope === "all") return STORED.map(t => t.id);
   if (ui.scope === "category") return CATS.find(c => c.key === ui.category).topics;
   return [ui.topic];
 }
+const deckCards = () => [...new Set(deckTopics().flatMap(id => CARDS[id]))];   // a card shared by two books is one card
+const homesOf = cards => [...new Set(cards.map(k => k.topic))];                 // the topics its answers are kept under
 function newUsedToday(ids){ return ids.reduce((n, id) => { const nd = srs[id] && srs[id].newDay; return n + (nd && nd.date === today() ? nd.n : 0); }, 0); }
 function counts(){
-  const ids = deckTopics(), now = Date.now(); let due = 0, fresh = 0, learned = 0;
-  ids.forEach(id => CARDS[id].forEach(k => { const st = cardState(k); if (!st) fresh++; else { if (st.due <= now) due++; if (st.ivl >= 1) learned++; } }));
-  const newAvail = Math.min(fresh, Math.max(0, S.newPerDay - newUsedToday(ids)));
+  const cards = deckCards(), now = Date.now(); let due = 0, fresh = 0, learned = 0;
+  cards.forEach(k => { const st = cardState(k); if (!st) fresh++; else { if (st.due <= now) due++; if (st.ivl >= 1) learned++; } });
+  const newAvail = Math.min(fresh, Math.max(0, S.newPerDay - newUsedToday(homesOf(cards))));
   return { due, fresh, newAvail, learned };
 }
 let queue = [], current = null;
 function buildQueue(){
-  const ids = deckTopics(), now = Date.now();
+  const cards = deckCards(), now = Date.now();
   const dueCards = [], newCards = [];
-  ids.forEach(id => CARDS[id].forEach(k => { const st = cardState(k); if (!st) newCards.push(k); else if (st.due <= now) dueCards.push(k); }));
+  cards.forEach(k => { const st = cardState(k); if (!st) newCards.push(k); else if (st.due <= now) dueCards.push(k); });
   dueCards.sort((a, b) => cardState(a).due - cardState(b).due);
-  const allowance = Math.max(0, S.newPerDay - newUsedToday(ids));
+  const allowance = Math.max(0, S.newPerDay - newUsedToday(homesOf(cards)));
   queue = dueCards.concat(newCards.slice(0, allowance));
 }
 function startSession(){
@@ -640,15 +710,15 @@ function nextCard(){
   current = queue.shift() || null;
   if (!current) {
     // any learning card due within the next 20 minutes? surface the soonest when its time comes
-    const ids = deckTopics(); let soon = null;
-    ids.forEach(id => CARDS[id].forEach(k => { const st = cardState(k); if (st && st.ivl === 0 && (!soon || st.due < cardState(soon).due)) soon = k; }));
+    let soon = null;
+    deckCards().forEach(k => { const st = cardState(k); if (st && st.ivl === 0 && (!soon || st.due < cardState(soon).due)) soon = k; });
     if (soon && cardState(soon).due - now < 20 * MIN) { current = soon; }
   }
   const c = updateStats();
   const fc = document.getElementById("fcard"), done = document.getElementById("done");
   if (!current) {
     fc.hidden = true; done.hidden = false;
-    const nextDue = deckTopics().flatMap(id => CARDS[id].map(cardState)).filter(Boolean).map(s => s.due).sort((a, b) => a - b)[0];
+    const nextDue = deckCards().map(cardState).filter(Boolean).map(s => s.due).sort((a, b) => a - b)[0];
     document.getElementById("doneTitle").textContent = "All caught up";
     document.getElementById("doneText").textContent =
       (c.fresh > 0 && c.newAvail === 0 ? "You've reached today's limit of " + S.newPerDay + " new cards. " : "") +
@@ -692,9 +762,9 @@ function grade(g){
 }
 document.getElementById("readMore").addEventListener("click", () => {
   if (!current) return;
-  const k = current; setMode("read"); if (ui.topic !== k.topic) setTopic(k.topic);
-  const d = document.getElementById("c-" + k.topic + "-" + k.ci);
-  if (d) { d.open = true; d.scrollIntoView({ block: "start" }); d.classList.add("flash"); setTimeout(() => d.classList.remove("flash"), 1600); }
+  const k = current; setMode("read");
+  const here = TOPIC_BY_ID[ui.topic].concepts.findIndex(c => c.ref && c.ref.tid === k.topic && c.ref.ci === k.ci);   // studying a book: stay in it
+  if (here >= 0) openConcept(ui.topic, here); else openConcept(k.topic, k.ci);
 });
 document.getElementById("scope").addEventListener("change", e => { ui.scope = e.target.value; startSession(); });
 document.addEventListener("keydown", e => {
@@ -708,7 +778,11 @@ const rb = document.getElementById("resetBtn"), rc = document.getElementById("re
 rb.addEventListener("click", () => { rb.hidden = true; rc.hidden = false; rx.hidden = false; });
 rx.addEventListener("click", () => { rb.hidden = false; rc.hidden = true; rx.hidden = true; });
 rc.addEventListener("click", () => {
-  srs[ui.topic] = { cards: {}, newDay: { date: today(), n: 0 } }; save(ui.topic);
+  if (TOPIC_BY_ID[ui.topic].book) homesOf(CARDS[ui.topic]).forEach(id => {   // a book clears only its own cards, wherever they are kept
+    if (!srs[id]) return;
+    CARDS[ui.topic].forEach(k => { if (k.topic === id) delete srs[id].cards[k.id]; }); save(id);
+  });
+  else { srs[ui.topic] = { cards: {}, newDay: { date: today(), n: 0 } }; save(ui.topic); }
   rb.hidden = false; rc.hidden = true; rx.hidden = true; if (ui.mode === "study") startSession();
 });
 
@@ -732,7 +806,7 @@ function finishLoad(note){
 }
 function useLocal(note){
   store = { kind: "local" };
-  TOPICS.forEach(t => { srs[t.id] = localLoad(t.id) || { cards: {}, newDay: { date: today(), n: 0 } }; });
+  STORED.forEach(t => { srs[t.id] = localLoad(t.id) || { cards: {}, newDay: { date: today(), n: 0 } }; });
   finishLoad(note);
 }
 async function initStore(){
@@ -743,9 +817,9 @@ async function initStore(){
     const uid = user ? await user.id() : null;
     if (!db || !uid) { useLocal("Sign in to claude.ai to sync progress. For now it's saved in this browser only."); return; }
     const timer = new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), CONFIG.storage.loadTimeoutMs));
-    const snaps = await Promise.race([Promise.all(TOPICS.map(t => db.doc("data/users/" + uid + "/" + CONFIG.storage.docPrefix + t.id).get())), timer]);
+    const snaps = await Promise.race([Promise.all(STORED.map(t => db.doc("data/users/" + uid + "/" + CONFIG.storage.docPrefix + t.id).get())), timer]);
     store = { kind: "db", db, uid };
-    TOPICS.forEach((t, i) => {
+    STORED.forEach((t, i) => {
       const d = snaps[i].exists ? snaps[i].data() : null;
       srs[t.id] = d ? JSON.parse(JSON.stringify(d)) : { cards: {}, newDay: { date: today(), n: 0 } };
       if (!srs[t.id].cards) srs[t.id].cards = {};
@@ -761,7 +835,7 @@ async function initStore(){
 // Pick concepts in a tree (this category's topics -> groups -> concepts), then play the selection as one queue with
 // the device's English voice. Selection, content, repeat, speed and voice are remembered on this device.
 const LC = CONFIG.listen, synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-const BUILT = TOPICS.filter(t => !t.placeholder);
+const BUILT = TOPICS.concat(SHELF).filter(t => !t.placeholder);
 const lp = (() => {
   let raw = {};
   try { raw = JSON.parse(localStorage.getItem(LC.storageKey) || "{}") || {}; } catch (e) {}
@@ -852,11 +926,11 @@ function renderListen(){
     d.appendChild(lrow("summary", Listen.keysOf(t), t.title, t.concepts.length + " concepts"));
     t.groups.forEach(g => {
       const keys = Listen.keysOf(t, g.key); if (!keys.length) return;
+      const names = t.concepts.filter(c => c.g === g.key).map(c => c.n);
       const gd = document.createElement("details"); gd.className = "lgroup";
       gd.appendChild(lrow("summary", keys, g.label, String(keys.length)));
-      keys.forEach(k => {
-        const ci = Number(k.split("/")[1]);
-        const r = lrow("div", [k], t.concepts[ci].n, ""); r.classList.add("lconcept"); r.dataset.key = k;
+      keys.forEach((k, i) => {
+        const r = lrow("div", [k], names[i], ""); r.classList.add("lconcept"); r.dataset.key = k;
         r.addEventListener("click", e => { if (e.target.tagName !== "INPUT") r.querySelector("input").click(); });
         gd.appendChild(r);
       });
@@ -1031,7 +1105,8 @@ if (!synth) $("lHint").textContent += " This browser has no device voice, so onl
 // starting to play (Listen); just landing on a topic doesn't count. Stamps live in this browser only.
 const NX = CONFIG.next;
 let recent = (() => { try { return JSON.parse(localStorage.getItem(NX.storageKey) || "{}") || {}; } catch (e) { return {}; } })();
-const NX_IDS = Recent.eligible(CATS, TOPIC_BY_ID, NX.excludeTopics, NX.excludeCategories);
+const NX_IDS = Recent.eligible(CATS, TOPIC_BY_ID, NX.excludeTopics.concat(SHELF.filter(b => !b.own).map(b => b.id)),   // a book gathered from topics is reviewed there
+  NX.excludeCategories);
 function markUsed(id, kind){
   const now = Date.now();
   const prev = recent[id] || 0;   // a stamp from the future (clock set back) never blocks a new one
@@ -1062,7 +1137,7 @@ function renderNext(){
   document.getElementById("nextHead").hidden = !started.length;
   document.getElementById("freshHead").hidden = !fresh.length;
 }
-listEl.addEventListener("toggle", e => { if (e.target.open && e.target.classList.contains("concept")) markUsed(ui.topic, "read"); }, true);
+listEl.addEventListener("toggle", e => { if (e.target.open && e.target.classList.contains("concept")) markUsed(e.target.dataset.home, "read"); }, true);
 
 // ================= BOOT =================
 const startId = location.hash.slice(1);

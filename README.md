@@ -22,6 +22,9 @@ node --test                         # snapshot script tests
 ## Next
 A fourth mode: every built topic ranked by how long since you last used it, so daily study rotates across whole topics. **Review next** lists started topics, longest-unused first, with due flashcards; **Not started** keeps untouched topics apart so they don't crowd the list. A use is opening a concept, grading a card or a concept playing in Listen; landing on a tab doesn't count. Uses are kept in this browser only. A topic's clock resets at most once a minute, and Listen counts a concept only once sound actually starts. Settings: `CONFIG.next` (excluded topics and categories, what counts, where a tap opens, due counts); logic in `build/recent.js`.
 
+## Topics and Books
+The switch at the top flips between two views of the same concepts. **Topics** sorts by subject. **Books** picks a book and shows its own write-up, when it has one, then every topic concept that names it (`"books"` in the topic file, listed in `topics/books.json`). A concept shown in both places is one concept: its flashcards, ticks and recording are shared. Rules for what counts as a book are in `FORMAT.md`. Browser check: `tests/browser/smoke_books.mjs`.
+
 ## Listen
 A third mode beside Read and Study, modelled on comprehensible_input's player. Tick topics, groups or single concepts (the selection spans the whole guide), choose **Summaries** or **Full notes**, and press play. The bottom bar shows what is playing (tap it for the queue), then repeat (each concept ×2, ×3, off), previous, play/pause, next and speed (0.8–2×).
 
@@ -48,6 +51,8 @@ About 26 minutes on a laptop CPU for every topic; only changed topics are re-rec
 Two new concepts a day, one work topic and one operator/human topic, at 3 cards each (2 written plus the summary card). With FSRS-style scheduling at 90% retention that settles near 60 reviews, about 8 minutes, a day. The 154 compact concepts take about eleven weeks for a first pass. New material must pass the admission test in `FORMAT.md`; at the 154-concept cap, something of lower value leaves.
 
 ## Adding a topic
+For a book's own write-up, use the id `book_<name>`, add it to `topics/books.json` instead of `CONFIG.categories`, and follow the same steps.
+
 1. Write `topics/topic-<id>.json` following `FORMAT.md` (compact standard), and add it to `build/limits.json`.
 2. Add the id to `ORDER` in `build/build.py`, put it in a category in `CONFIG.categories`, and remove its placeholder.
 3. `python3 build/build.py`, then commit the topic and `web/` together.

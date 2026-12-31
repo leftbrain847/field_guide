@@ -113,3 +113,11 @@ test("recordings play for English items in Summaries or Español, never for Full
   assert.equal(L.useRecording({ lang: "en" }, "full"), false);
   assert.equal(L.useRecording(null, "summary"), false);
 });
+
+test("a book's page plays a topic's concept from its home, once, even when two books share it", () => {
+  const c = topic.concepts[0], ref = { tid: topic.id, ci: 0 };
+  const book = id => ({ id, title: id, groups: [{ key: "in_t", label: "From T" }], concepts: [{ ...c, g: "in_t", ref }] });
+  assert.deepEqual(L.keysOf(book("one")), [L.keysOf(topic)[0]]);   // the same tick as in the topic
+  const q = L.buildQueue([book("one"), book("two")], new Set(L.keysOf(topic)), { ...opts, repeat: 1 });
+  assert.equal(q.length, 1); assert.equal(q[0].tid, topic.id); assert.equal(q[0].ci, 0); assert.equal(q[0].topic, "one");
+});

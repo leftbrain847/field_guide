@@ -4,7 +4,8 @@
 
 The index's homepage copies web/mastery_field_guide.html from main, so rebuild and commit it with every topic or
 template change; tests/test_topics.py fails when it is out of date.
-ORDER lists the built topics; a topic also needs its id in CONFIG.categories in build/template.html.
+ORDER lists the built topics; a topic also needs its id in CONFIG.categories in build/template.html, or in
+topics/books.json when it is a book's own write-up.
 """
 import hashlib
 import json, os, sys
@@ -105,6 +106,8 @@ def render(quiet=True):
     recent = open(os.path.join(HERE, "recent.js")).read()
     assert "</" not in recent, "recent.js must not contain '</' (it is inlined in a script tag)"
     html = html.replace("<!--RECENT-->", "<script>\n" + recent.rstrip("\n") + "\n</script>")
+    books = json.dumps(json.load(open(os.path.join(TOPICS_DIR, "books.json")))["books"], ensure_ascii=False).replace("<", "\\u003c")
+    html = html.replace("<!--BOOKS-->", '<script type="application/json" id="books">' + books + "</script>")
     es = json.dumps(es_text(quiet), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")   # no "<" can end or open a tag
     html = html.replace("<!--ES-->", '<script type="application/json" id="es-text">' + es + "</script>")
     html = html.replace("<!--AUDIO-->", '<script type="application/json" id="audio-marks">' + json.dumps(audio_marks()) + "</script>")
