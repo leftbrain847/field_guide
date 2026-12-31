@@ -24,7 +24,7 @@ The summary `s` is the rule, one sentence.
 3. Not derivable: if it follows from an existing concept, it becomes a card on that concept.
 4. Evidence graded: research, practitioner consensus, or opinion. Opinion-only enters as a reusable lens, one concept at most.
 5. Fits the template: 250 words, 3 cards.
-6. Worth about 10 minutes of future review, and at the cap (`build/limits.json`, 154 concepts) something of lower value leaves.
+6. Worth about 10 minutes of future review, and at the cap (`build/limits.json`, 197 concepts) something of lower value leaves.
 
 **Topics are sorted by subject, never by source** (from 2026-12-30). A concept blends whatever its sources teach, in one sentence where that reads best; headings name the idea, not the book. The Books view is the second way in:
 - `topics/books.json` lists the books. A concept that comes from one or more of them says so in `"books": ["book_output"]`, and appears under each.

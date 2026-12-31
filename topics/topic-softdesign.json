@@ -1,0 +1,415 @@
+{
+ "id": "softdesign",
+ "title": "Software design",
+ "updated": "2026-12-30",
+ "refreshDays": 365,
+ "note": "How to keep a fast-growing codebase cheap to change, for someone who directs the work more than types it. Examples come from Breaking Football, a football sim built by coding agents (as of Dec 30, 2026), and from data pipelines. The ideas are durable; refresh yearly.",
+ "groups": [
+  {
+   "key": "map",
+   "label": "Map"
+  },
+  {
+   "key": "shape",
+   "label": "Shape it"
+  },
+  {
+   "key": "safe",
+   "label": "Change it safely"
+  },
+  {
+   "key": "watch",
+   "label": "Keep it that way"
+  }
+ ],
+ "concepts": [
+  {
+   "n": "Design is the cost of the next change",
+   "g": "map",
+   "s": "Good design keeps the next change small, visible and safe, and those are three different jobs.",
+   "books": [
+    "book_design"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Small</b>: put each decision in one place, behind a simple front.</li><li><b>Visible</b>: know what a change touches before you make it.</li><li><b>Safe</b>: have something that shouts when behavior moves.</li></ul><p>Lose the first and one change becomes twenty edits. Lose the second and you miss the twenty-first. Lose the third and nobody notices until a user does.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Measuring design by how the code looks. Measure what the last three changes cost.</div><div class=\"trap\"><b>Trap:</b> Agents write code faster than anyone reads it, so memory stops being a map of the system.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Asking \"how hard is it to add a second sport?\" exposed all three: position read in over 100 files, no list of them, and result-pinning tests that make the change possible.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A change took 20 edits, and you missed one. Which two jobs of design failed?",
+     "a": "Small (one decision lived in many places) and visible (nothing listed them)."
+    },
+    {
+     "q": "What is a better measure of design than how code looks?",
+     "a": "What recent changes cost: files touched, surprises, time."
+    }
+   ]
+  },
+  {
+   "n": "Deep modules with one-way walls",
+   "g": "shape",
+   "s": "Hide a lot behind a small front, and let dependencies cross that front in one direction only.",
+   "books": [
+    "book_design"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Depth decides how much callers must learn; direction decides what you can replace. If screens call the rules and the rules never know a screen exists, you can swap every screen and keep the game.</p><p>A wall is also where you can test: feed inputs in, read results out.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Many tiny pieces with long lists of settings. Each is easy to read, and nothing is hidden.</div><div class=\"trap\"><b>Trap:</b> A small rule worked out in the display because it was handy there. It is lost with the display.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>The football engine imports nothing from outside itself, so it can move to a console. The game screen, about 5,700 lines in one function, also decides weather, fatigue and kick order, so that part would have to be rebuilt.</p>",
+     "c": []
+    },
+    {
+     "t": "Ask",
+     "b": "<p>If we threw the screens away tomorrow, what behavior would go with them?</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Rules import a helper from the screen code. Why does it matter?",
+     "a": "The rules now need the screen, so neither can be replaced or tested alone."
+    },
+    {
+     "q": "What does depth measure?",
+     "a": "How much is hidden, compared with how much a caller must learn."
+    }
+   ]
+  },
+  {
+   "n": "One decision, one home",
+   "g": "shape",
+   "s": "A fact the system relies on should be written once and asked for everywhere else, or it will be changed in most places.",
+   "books": [
+    "book_design"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>The leak is often invisible: two places agree on a number, a format or an order, and nothing connects them. Give it a name and an owner, and have the rest ask.</p><p>In data work this is the conformed dimension: week belongs to the calendar table, and everything else points there.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> A plain number that means something. Search can't tell this 100 from any other.</div><div class=\"trap\"><b>Trap:</b> Merging two things that only look alike today. They will need to differ, and then you'll be prying them apart.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>In the football game playoff rounds are weeks numbered from 100. The schedule names that number once, but several of the news-writing files keep their own copy of 100. Those break if it ever changes.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "Two modules both know that status 3 means cancelled. What is the fix?",
+     "a": "Give the meaning one owner that both ask."
+    },
+    {
+     "q": "When is it right to leave duplication alone?",
+     "a": "When the two only look alike and will change for different reasons."
+    }
+   ]
+  },
+  {
+   "n": "Pay as you go",
+   "g": "shape",
+   "s": "Spend a steady slice of every change on design, and start the big restructuring only once the thing has stopped changing shape.",
+   "books": [
+    "book_design"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Always</b>: leave the part you touched as if today's need had been planned.</li><li><b>Soon</b>: fix what gets dearer daily, like an assumption every new feature copies.</li><li><b>Later</b>: the grand clean-up, once the product settles.</li></ul><p>The test for soon or later: does waiting add more places to change?</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Restructuring a moving target. You do the work twice.</div><div class=\"trap\"><b>Trap:</b> \"We'll clean it up at the end\", applied to an assumption that spreads every day.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>One position per player is copied by every new feature, so splitting it out is a now job. Breaking up the giant game screen can wait until the game settles.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "How do you decide whether a clean-up can wait?",
+     "a": "Ask whether waiting adds more places to change."
+    },
+    {
+     "q": "Why not restructure while features are still moving?",
+     "a": "The shape will change again and you'll pay twice."
+    }
+   ]
+  },
+  {
+   "n": "Golden tests",
+   "g": "safe",
+   "s": "Record what the system does today and compare every change against it, so a rewrite can be proven instead of argued.",
+   "books": [
+    "book_legacy"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Run fixed inputs, save the results or a fingerprint of them, and fail when they move. It says <i>changed</i>, never <i>wrong</i>: a person decides which.</p><p>That turns \"rewrite it in another language\" into a yes or no question: same inputs, same results?</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Updating the recording to get a pass. Require a reason and a second look each time.</div><div class=\"trap\"><b>Trap:</b> A fingerprint alone says something moved, but not where. Keep a way to print the first difference.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Breaking Football fingerprints fixed plays tick by tick, and whole games. A speed-up must leave every fingerprint alone; a rule change must explain each one it moves. For a pipeline: last month's output, compared row by row.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A golden test fails. Is the code broken?",
+     "a": "It changed; someone must decide whether that was intended."
+    },
+    {
+     "q": "What rule keeps golden tests honest?",
+     "a": "A recording is updated only with a stated reason and an independent look."
+    }
+   ]
+  },
+  {
+   "n": "Seams",
+   "g": "safe",
+   "s": "Hand a piece of code its clock, its randomness and its data from outside, and you can test it, replay it and move it.",
+   "books": [
+    "book_legacy",
+    "book_design"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>A seam is a spot where you can swap what happens without editing the code there. The usual ones worth making: time, random numbers, storage, network, anything slow or shared.</p><p>The best seams are the walls you already wanted, so one design choice pays twice.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Reading the device's clock deep inside a rule. The result now depends on the device.</div><div class=\"trap\"><b>Trap:</b> Adding a seam for everything. Each one is an option someone must understand.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>Whether a defender jumped the snap is judged by the phone's clock, so a stutter could change the answer. Handing in the game's own time would fix that. In a pipeline, pass the run date in, and a backfill is the same code with an older date.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A job calls today() inside its query. What breaks?",
+     "a": "Backfills and tests: it can only ever run as today."
+    },
+    {
+     "q": "Which four things most deserve a seam?",
+     "a": "Time, randomness, storage and network."
+    }
+   ]
+  },
+  {
+   "n": "Build beside, then switch",
+   "g": "safe",
+   "s": "Put the new thing next to the old one, run both until they agree, then switch, so every step can be undone.",
+   "books": [
+    "book_legacy"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>Small version: write the new step as its own tested function and add one call. Large version: new and old run side by side behind a switch, results compared, traffic moved over, old one deleted.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Never deleting the old path. You now maintain both, and the switch between them.</div><div class=\"trap\"><b>Trap:</b> Switches that pile up. Give each an owner and a date.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>New gameplay ships switched off, gets measured over many games, and is turned on in its own small change. For a warehouse table: build the new one beside it, reconcile for a week, then repoint the view.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "What do you gain by running old and new together?",
+     "a": "A comparison on real data, and a way back."
+    },
+    {
+     "q": "What is the step people skip?",
+     "a": "Deleting the old path."
+    }
+   ]
+  },
+  {
+   "n": "The blast radius map",
+   "g": "watch",
+   "s": "Before a big change, look up what it touches in a list made from the code, and never estimate it from memory.",
+   "books": [
+    "book_legacy"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<p>It is data lineage pointed at code. Two lists: which files depend on which, and for each core idea (a week, a player's position) every place that reads it, does maths on it or changes it.</p><p>Effects also travel through shared objects and saved files, which an import list won't show. Rebuild it on every merge and keep the counts, so growth shows early.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> A map kept by hand. It is wrong within a week.</div><div class=\"trap\"><b>Trap:</b> Counting uses without sorting them. Hundreds that only read are easy; the few that calculate are the work.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>How hard would real dates be, in place of week numbers? A search found week read 357 times in 72 files, with about 65 places calculating or comparing. The second number is the size of the job.</p>",
+     "c": []
+    },
+    {
+     "t": "Ask",
+     "b": "<p>Which core ideas would hurt most to change, and is their count rising?</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "300 places read a value and 20 calculate with it. Which number sizes the change?",
+     "a": "The 20: reads can usually be pointed at a new source."
+    },
+    {
+     "q": "What does an import graph miss?",
+     "a": "Effects through shared objects, saved data and copied assumptions."
+    }
+   ]
+  },
+  {
+   "n": "Fitness functions",
+   "g": "watch",
+   "s": "Turn each design rule you care about into an automatic check, because a rule nobody checks is a wish.",
+   "books": [
+    "book_evolve"
+   ],
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Narrow</b>: one rule, one place. The engine never imports the screen.</li><li><b>Broad</b>: several things together. A season sims in under a set time on a cheap phone.</li><li><b>On a trigger</b> (each change) or <b>always on</b> (a monitor).</li></ul><p>Block on the few that are fast and certain. Let the rest report a trend.</p>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> Blocking on slow or flaky checks. People learn to work around them.</div><div class=\"trap\"><b>Trap:</b> Weakening the check to get a change through. Changing a check should be its own reviewed change.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>\"Rules never depend on screens\" takes seconds to check and is true today, which is the cheapest moment to lock it in. For data: no report may read a raw table directly.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "When is the best time to add an architecture check?",
+     "a": "While the rule still holds, so it passes on day one."
+    },
+    {
+     "q": "Which checks should block a change?",
+     "a": "Those that are fast and certain; the rest report."
+    }
+   ]
+  },
+  {
+   "n": "Determinism",
+   "g": "watch",
+   "s": "Same start, same inputs, same result: with that, bugs can be replayed, rewrites can be proven and results can be shared.",
+   "x": [
+    {
+     "t": "Model",
+     "b": "<ul><li><b>Randomness</b> from a seed you save.</li><li><b>Time</b> in fixed steps, never the wall clock.</li><li><b>Order</b> made explicit, never whatever arrives first.</li><li><b>Maths</b> that gives the same bits everywhere; built-in functions like <code>exp</code> and <code>pow</code> may differ between devices.</li></ul>",
+     "c": []
+    },
+    {
+     "t": "Traps",
+     "b": "<div class=\"trap\"><b>Trap:</b> A difference in the last decimal. Over a long sim it can become a different season.</div><div class=\"trap\"><b>Trap:</b> Ties in a sort. Without a final tie-breaker, the winner may vary between runs.</div>",
+     "c": []
+    },
+    {
+     "t": "Example",
+     "b": "<p>The football engine uses its own maths and bans the built-in kind, with a test. The league code around it had 24 built-in calls, so phone and desktop could drift apart. In SQL, <code>ROW_NUMBER</code> over tied dates has the same problem.</p>",
+     "c": []
+    }
+   ],
+   "cards": [
+    {
+     "q": "A query keeps the latest row per customer, and two share a timestamp. What is the risk?",
+     "a": "The pick can change between runs; add a unique tie-breaker."
+    },
+    {
+     "q": "Name the four usual sources of nondeterminism.",
+     "a": "Randomness, time, order and device-dependent maths."
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "Ousterhout, CS 190: Working isn't good enough (lecture notes)",
+   "url": "https://web.stanford.edu/%7Eouster/cgi-bin/cs190-winter18/lecture.php?topic=working"
+  },
+  {
+   "title": "Will Larson: notes on A Philosophy of Software Design",
+   "url": "https://lethain.com/notes-philosophy-software-design/"
+  },
+  {
+   "title": "Understand Legacy Code: key points of Working Effectively with Legacy Code",
+   "url": "https://understandlegacycode.com/blog/key-points-of-working-effectively-with-legacy-code/"
+  },
+  {
+   "title": "Jeremy W. Sherman: notes on Feathers (effect sketches, chapter 11)",
+   "url": "https://gist.github.com/jeremy-w/6986692"
+  },
+  {
+   "title": "Building Evolutionary Architectures, 2nd edition, chapter 2: Fitness functions (preview)",
+   "url": "https://www.oreilly.com/library/view/building-evolutionary-architectures/9781492097532/ch02.html"
+  },
+  {
+   "title": "Will Larson: notes on Building Evolutionary Architectures",
+   "url": "https://lethain.com/building-evolutionary-architectures/"
+  },
+  {
+   "title": "Breaking Football: source code and decision notes",
+   "url": "https://github.com/leftbrain847/football_game"
+  }
+ ]
+}

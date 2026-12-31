@@ -310,7 +310,7 @@ body.has-lbar{padding-bottom:130px}
 // ================= CONFIG (edit to reconfigure) =================
 const CONFIG = {
   categories: [   // category -> topic ids, in tab order; ids must match topic data blocks
-    { key: "data",      label: "Data engineering",   topics: ["fundamentals", "git", "workato", "databricks", "powerautomate", "fabric", "powerbi", "sqlserver", "dbt"] },
+    { key: "data",      label: "Data engineering",   topics: ["fundamentals", "softdesign", "graphs", "git", "workato", "databricks", "powerautomate", "fabric", "powerbi", "sqlserver", "dbt"] },
     { key: "ai",        label: "AI",                 topics: ["agentic", "mcp", "evals", "agentarch", "aisecurity", "shipping"] },
     { key: "medicine",  label: "Medicine",           topics: ["em", "cardiology", "pulm", "renal", "gi", "endo", "heme", "neuro", "id", "mskderm", "obgyn", "peds", "pharm", "ebm"] },
     { key: "law",       label: "Law",                topics: ["legalreasoning", "law1l", "healthlaw", "everydaylaw"] },
@@ -561,7 +561,7 @@ function renderNote(){
   const age = Math.floor((Date.now() - new Date(y, m - 1, d)) / 864e5);
   const stale = age > (t.refreshDays || CONFIG.staleAfterDays);  // per-topic override
   el.innerHTML = '<div class="meta"><span></span><span class="chip"></span></div><p></p>';
-  el.querySelector(".meta span").textContent = "Last updated " + fmtDate(t.updated) + " · " + t.concepts.length + " concepts · " + CARDS[t.id].length + " cards";
+  el.querySelector(".meta span").textContent = "Last updated " + fmtDate(t.updated) + " · " + t.concepts.length + (t.concepts.length === 1 ? " concept · " : " concepts · ") + CARDS[t.id].length + " cards";
   const chip = el.querySelector(".chip");
   chip.textContent = stale ? age + " days old · refresh recommended" : "Current";
   chip.classList.toggle("stale", stale);
@@ -923,7 +923,7 @@ function renderListen(){
       const s = document.createElement("summary"); s.className = "lrow"; const n = document.createElement("span"); n.className = "lname"; n.textContent = t.title + " (planned)"; s.appendChild(n); d.appendChild(s);
       tree.appendChild(d); return;
     }
-    d.appendChild(lrow("summary", Listen.keysOf(t), t.title, t.concepts.length + " concepts"));
+    d.appendChild(lrow("summary", Listen.keysOf(t), t.title, t.concepts.length + (t.concepts.length === 1 ? " concept" : " concepts")));
     t.groups.forEach(g => {
       const keys = Listen.keysOf(t, g.key); if (!keys.length) return;
       const names = t.concepts.filter(c => c.g === g.key).map(c => c.n);
