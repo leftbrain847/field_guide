@@ -1,6 +1,6 @@
 {
  "id": "bookshelf",
- "title": "Founder's bookshelf",
+ "title": "Running a company",
  "updated": "2026-11-18",
  "refreshDays": 365,
  "note": "Five books reduced to their working models, each idea credited: Good Strategy Bad Strategy (Richard Rumelt), High Output Management (Andrew S. Grove), The Effective Executive (Peter F. Drucker), Scaling People (Claire Hughes Johnson) and The Ideal Team Player (Patrick Lencioni). Built from published summaries, not the books' text. Ready, Fire, Aim was dropped: its speed-over-perfection idea lives in Go-to-market.",
@@ -63,6 +63,9 @@
    "n": "Strategy kernel",
    "g": "strategy",
    "s": "Rumelt: a strategy is a diagnosis of the critical challenge, a guiding policy for meeting it, and coherent actions that carry it out; anything else is goals or fluff.",
+   "books": [
+    "book_strategy"
+   ],
    "x": [
     {
      "t": "Model",
@@ -100,6 +103,9 @@
    "n": "Managerial output and leverage",
    "g": "output",
    "s": "Grove: a manager's output is the output of the teams they run or influence, so spend your hours on the activities with the highest leverage on that output.",
+   "books": [
+    "book_output"
+   ],
    "x": [
     {
      "t": "Model",
@@ -132,6 +138,9 @@
    "n": "Indicators and production thinking",
    "g": "output",
    "s": "Grove: run work like a production line: watch leading indicators, pair each measure with its counter-measure, and catch problems at the lowest-value stage.",
+   "books": [
+    "book_output"
+   ],
    "x": [
     {
      "t": "Model",
@@ -164,6 +173,9 @@
    "n": "Task-relevant maturity",
    "g": "output",
    "s": "Grove: match how closely you manage to a person's maturity on this specific task, from structured direction when it is new to light monitoring when mastered.",
+   "books": [
+    "book_output"
+   ],
    "x": [
     {
      "t": "Model",
@@ -196,6 +208,9 @@
    "n": "Time and concentration",
    "g": "effect",
    "s": "Drucker: record where your time actually goes, cut what wastes it, consolidate the rest into large blocks, and do first things first, one at a time.",
+   "books": [
+    "book_executive"
+   ],
    "x": [
     {
      "t": "Model",
@@ -228,6 +243,9 @@
    "n": "Contribution and strength",
    "g": "effect",
    "s": "Drucker: ask what you can contribute that changes results, judge yourself by output, and staff for what people do uncommonly well while making their weaknesses irrelevant.",
+   "books": [
+    "book_executive"
+   ],
    "x": [
     {
      "t": "Model",
@@ -260,6 +278,9 @@
    "n": "Effective decisions",
    "g": "effect",
    "s": "Drucker: make few, fundamental decisions: classify the problem, define what the decision must achieve, start from opinions, demand dissent, and build in action and feedback.",
+   "books": [
+    "book_executive"
+   ],
    "x": [
     {
      "t": "Model",
@@ -292,6 +313,9 @@
    "n": "Run on written norms",
    "g": "company",
    "s": "Hughes Johnson: write down the mission, goals and values, then run the company on a visible operating system of strategy, metrics, owners and cadence.",
+   "books": [
+    "book_scaling"
+   ],
    "x": [
     {
      "t": "Model",
@@ -324,6 +348,9 @@
    "n": "Lead the team",
    "g": "company",
    "s": "Hughes Johnson: build trust through self-awareness and candor, manage each person by their skill and will, and keep only high-stakes, irreversible decisions for yourself.",
+   "books": [
+    "book_scaling"
+   ],
    "x": [
     {
      "t": "Model",
@@ -356,6 +383,10 @@
    "n": "Hiring for humble, hungry, smart",
    "g": "company",
    "s": "Hire through a structured process aimed at specific traits (Lencioni's humble, hungry and people-smart are a useful lens) and never lower the bar to fill a seat.",
+   "books": [
+    "book_teamplayer",
+    "book_scaling"
+   ],
    "x": [
     {
      "t": "Model",
@@ -388,6 +419,9 @@
    "n": "Feedback and performance",
    "g": "company",
    "s": "Hughes Johnson: give feedback continuously as tested hypotheses, run fair, calibrated reviews, and act decisively on both high and low performers.",
+   "books": [
+    "book_scaling"
+   ],
    "x": [
     {
      "t": "Model",

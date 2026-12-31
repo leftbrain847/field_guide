@@ -71,6 +71,9 @@
    "n": "Pick a beachhead",
    "g": "focus",
    "s": "Win one narrow segment completely before expanding, because mainstream buyers buy on references from people like them.",
+   "books": [
+    "book_chasm"
+   ],
    "x": [
     {
      "t": "Model",
@@ -108,6 +111,9 @@
    "n": "Position against the real alternative",
    "g": "focus",
    "s": "Positioning starts from what customers would do without you, then names your unique value, who cares most, and the category that makes it obvious.",
+   "books": [
+    "book_awesome"
+   ],
    "x": [
     {
      "t": "Model",
@@ -140,6 +146,9 @@
    "n": "Find the one channel",
    "g": "focus",
    "s": "Most companies win through one dominant channel, so test several cheaply and then concentrate on the one that works.",
+   "books": [
+    "book_traction"
+   ],
    "x": [
     {
      "t": "Model",
@@ -428,6 +437,9 @@
    "n": "Prove demand",
    "g": "economics",
    "s": "Treat only commitments as evidence: ask about past behavior, not opinions of your idea, and scale only when users would miss the product.",
+   "books": [
+    "book_momtest"
+   ],
    "x": [
     {
      "t": "Model",

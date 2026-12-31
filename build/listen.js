@@ -54,20 +54,26 @@ const Listen = (() => {
 
   const key = (tid, ci) => tid + "/" + ci;
 
+  /** Where a concept lives: a book's page lists concepts written in a topic (c.ref = {tid, ci}), so ticks, recordings
+   * and translations are the topic's own. */
+  const home = (t, c, ci) => c.ref || { tid: t.id, ci };
+
   /** The play queue: every selected concept in page order (topic, then group, then concept), each repeated `repeat`
    * times in a row. Items carry their spoken chunks. */
   function buildQueue(topics, selected, opts) {
-    const q = [];
+    const q = [], seen = new Set();   // two books can share a concept: play it once
     for (const t of topics) {
       for (const g of t.groups || []) {
-        t.concepts.forEach((c, ci) => {
-          if (c.g !== g.key || !selected.has(key(t.id, ci))) return;
+        t.concepts.forEach((c, at) => {
+          const { tid, ci } = home(t, c, at), k = key(tid, ci);
+          if (c.g !== g.key || !selected.has(k) || seen.has(k)) return;
+          seen.add(k);
           // Spanish: the concept's translated name and summary when one is current, else its English summary.
-          const alt = opts.lang === "es" && opts.tr && opts.tr[t.id] && opts.tr[t.id][ci];
+          const alt = opts.lang === "es" && opts.tr && opts.tr[tid] && opts.tr[tid][ci];
           const text = alt ? conceptText({ n: alt[0], s: alt[1] }, "summary") : conceptText(c, opts.content);
           const parts = chunks(text, opts.chunkChars);
           for (let r = 1; r <= opts.repeat; r++)
-            q.push({ key: key(t.id, ci), tid: t.id, ci, title: alt ? alt[0] : c.n, topic: t.title, pass: r, parts, lang: alt ? "es" : "en" });
+            q.push({ key: k, tid, ci, title: alt ? alt[0] : c.n, topic: t.title, pass: r, parts, lang: alt ? "es" : "en" });
         });
       }
     }
@@ -76,7 +82,7 @@ const Listen = (() => {
 
   /** Every concept key under a topic, or under one group of it. */
   const keysOf = (t, groupKey) =>
-    t.concepts.map((c, ci) => ({ c, ci })).filter(o => !groupKey || o.c.g === groupKey).map(o => key(t.id, o.ci));
+    t.concepts.map((c, ci) => ({ c, ci })).filter(o => !groupKey || o.c.g === groupKey).map(o => { const h = home(t, o.c, o.ci); return key(h.tid, h.ci); });
 
   /** A parent row's checkbox: "all", "some" or "none" of its keys selected. */
   function tri(keys, selected) {

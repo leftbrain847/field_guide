@@ -26,6 +26,11 @@ The summary `s` is the rule, one sentence.
 5. Fits the template: 250 words, 3 cards.
 6. Worth about 10 minutes of future review, and at the cap (`build/limits.json`, 154 concepts) something of lower value leaves.
 
+**Topics are sorted by subject, never by source** (from 2026-12-30). A concept blends whatever its sources teach, in one sentence where that reads best; headings name the idea, not the book. The Books view is the second way in:
+- `topics/books.json` lists the books. A concept that comes from one or more of them says so in `"books": ["book_output"]`, and appears under each.
+- A book is listed when at least one whole concept comes from it. A source that supplies a stat, a definition or a quote stays in `sources`. Tag only what the concept's own text or sources credit.
+- A book worth studying on its own also gets its own write-up, `topics/topic-book_<name>.json`: the same format, only that book's ideas. The blended topic is written separately, not copied from it.
+
 `build/limits.json` holds the limits and per-topic targets; tests enforce them for every topic listed under `enforced`.
 
 ## Schema
@@ -44,6 +49,7 @@ Write ONE valid JSON file (UTF-8, no comments, no trailing commas). Validate it 
       "n": "Recipes, triggers and actions",            // heading (concept name)
       "g": "foundations",                              // group key
       "s": "ONE sentence summary. Always exactly one sentence.",
+      "books": ["book_output"],                        // optional: ids from topics/books.json
       "x": [                                           // nested dropdown sections, 3-5 per concept
         { "t": "How it works", "b": "<p>HTML body</p>",
           "c": [ { "t": "Optional nested child", "b": "<pre><code>...</code></pre>" } ] },
