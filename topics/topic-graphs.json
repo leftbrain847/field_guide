@@ -143,7 +143,7 @@
     },
     {
      "t": "Traps",
-     "b": "<div class=\"trap\"><b>Trap:</b> Mixing the two up. Everest is an instance of mountain; volcano is a subclass of mountain.</div><div class=\"trap\"><b>Trap:</b> A careless link high in the tree. Everything below inherits it.</div>",
+     "b": "<div class=\"trap\"><b>Trap:</b> Mixing the two up. Everest is an instance of mountain; stratovolcano is a subclass of volcano.</div><div class=\"trap\"><b>Trap:</b> A careless link high in the tree. Everything below inherits it.</div>",
      "c": []
     },
     {
@@ -243,8 +243,7 @@
    "g": "use",
    "s": "Use a graph when connections are the question and kinds keep changing, and tables when the shape is steady and the question is a sum.",
    "books": [
-    "book_graphs",
-    "book_data"
+    "book_graphs"
    ],
    "x": [
     {
@@ -278,9 +277,6 @@
    "n": "Compile the graph, pin the version",
    "g": "use",
    "s": "Keep the graph as the source of truth, build plain files or tables from it, and let each user choose when to take the new build.",
-   "books": [
-    "book_data"
-   ],
    "x": [
     {
      "t": "Model",

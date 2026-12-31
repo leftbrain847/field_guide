@@ -78,7 +78,7 @@
     },
     {
      "t": "Example",
-     "b": "<p>The football engine imports nothing from outside itself, so it can move to a console. The game screen, about 5,700 lines in one function, also decides weather, fatigue and kick order, so that part would have to be rebuilt.</p>",
+     "b": "<p>The football engine imports nothing from outside itself, so it can move to a console. The game screen is one function of about 5,700 lines that mixes running the game with drawing it, so that part would have to be untangled first.</p>",
      "c": []
     },
     {

@@ -40,7 +40,7 @@
     },
     {
      "t": "Example",
-     "b": "<p>The orders database is the record. The warehouse, the search index and the dashboard cache are derived, so a bad load means a rebuild, never a loss.</p>",
+     "b": "<p>The orders database is the record. The warehouse, the search index and the dashboard cache are derived, so a bad load means a rebuild, as long as the source still holds the history.</p>",
      "c": []
     }
    ],
@@ -136,7 +136,7 @@
     },
     {
      "t": "Example",
-     "b": "<p>Summing one column of a 100-column table reads about 1% of the data in a column store, and all of it in a row store.</p>",
+     "b": "<p>Summing one column of a table with 100 equally wide columns reads about 1% of the data in a column store, and all of it in a row store.</p>",
      "c": []
     }
    ],
@@ -254,7 +254,7 @@
    "x": [
     {
      "t": "Model",
-     "b": "<ul><li><b>Read committed</b>: never see half-finished work.</li><li><b>Snapshot</b>: the whole transaction sees one moment in time.</li><li><b>Serializable</b>: the result matches some one-at-a-time order.</li></ul><p><b>Write skew</b> passes under snapshot: two people read the same facts, each changes a different row, and together they break a rule.</p>",
+     "b": "<ul><li><b>Read committed</b>: never see uncommitted data, though two reads in a row may still disagree.</li><li><b>Snapshot</b>: the whole transaction sees one moment in time.</li><li><b>Serializable</b>: the result matches some one-at-a-time order.</li></ul><p><b>Write skew</b> passes under snapshot: two people read the same facts, each changes a different row, and together they break a rule.</p>",
      "c": []
     },
     {
